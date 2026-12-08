@@ -1,0 +1,11 @@
+{
+  "name": "harness-docs-kb",
+  "version": "1.0.0",
+  "description": "Retrieval-first agent skill over the complete Harness documentation corpus in docs/.",
+  "entrypoint": "SKILL.md",
+  "knowledge_sources": [
+    "docs/",
+    "INDEX.md",
+    "graph.json"
+  ]
+}
