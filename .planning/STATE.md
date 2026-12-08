@@ -23,7 +23,7 @@ See: `.planning/PROJECT.md` (updated 2026-12-08)
 Phase: 3 of 3 (GitOps, CI/CD, and Release Validation)
 Plan: 1 of 1; manual execution and verification complete
 Status: All planned tasks were manually reviewed/executed under the user's authorization. The standalone validation workflow parses and passes trigger/permission checks; local validator and eight fixture tests pass; deployment workflow diff against base is empty. No deployment occurred. GSD Graph full build timed out after 30 minutes with no graph; defer adoption. Phase 3 manual review found and fixed two blockers (runtime-only continuity path and missing plugin-metadata CI coverage). Manual evidence only—no independent GSD review, executor, `/gsd-autonomous`, GSD SUMMARY/VERIFICATION, formal GSD closure, or deployment is claimed. GSD progress counters remain unchanged at 0/3 phases and 0/4 plans.
-Last activity: 2026-12-08 — completed Phase 3 manual workflow checks; preparing final diff/state review.
+Last activity: 2026-12-08 — committed as `0abb0c8`, pushed the current branch, and opened PR #1; awaiting review/checks.
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -59,7 +59,7 @@ Progress: ░░░░░░░░░░ 0%
 
 ### Pending Todos
 
-- Review the final diff and decide whether to commit/open a PR; no commit, push, merge, or deployment has been performed. Keep the branch fixed.
+- PR #1 is open at `https://github.com/camillanapoles/harness-docs-kb/pull/1`; await review and CI. Do not merge or deploy unless asked.
 - If a compatible GSD runtime becomes available, independent review and formal GSD verification/closure can be obtained then; do not retroactively claim those actions.
 - GSD Graph adoption is deferred after the reviewed 30-minute full-corpus timeout; do not rerun or substitute a sample/unpinned build without a new reviewed decision.
 - Do not mark formal GSD progress complete based only on manual checks; preserve the separate manual evidence and runtime boundary.
@@ -80,5 +80,5 @@ Progress: ░░░░░░░░░░ 0%
 ## Session Continuity
 
 Last session: 2026-12-08 UTC
-Stopped at: All three phases' plan tasks and verification were completed manually under explicit user authorization. Phase 1/2/3 manual review and execution evidence is recorded in `.planning/continuity/`, with the GSD Graph timeout report in `.planning/phases/02-knowledge-plugin/02-01-GSD-GRAPH-EVALUATION.md`. The CI workflow is separate/read-only; validator and eight tests pass; existing deploy workflow and authoritative docs/index/graph are unchanged. Graph adoption is deferred. Next: review the final diff and decide whether to commit/open a PR. No independent GSD review, `/gsd-autonomous`, GSD SUMMARY/VERIFICATION, formal GSD closure, or deployment is claimed.
+Stopped at: Commit `0abb0c8` is pushed on the current branch and PR #1 is open: `https://github.com/camillanapoles/harness-docs-kb/pull/1`. All three phases' plan tasks and verification were completed manually under explicit user authorization. Review and execution evidence is in `.planning/continuity/`; the Graph timeout report is in `.planning/phases/02-knowledge-plugin/02-01-GSD-GRAPH-EVALUATION.md`. The CI workflow is separate/read-only; validator and eight tests pass; existing deploy workflow and authoritative docs/index/graph are unchanged. Graph adoption is deferred. No independent GSD review, `/gsd-autonomous`, GSD SUMMARY/VERIFICATION, formal GSD closure, merge, or deployment is claimed.
 Resume file: `.planning/continuity/continue-here.md`
