@@ -1,0 +1,468 @@
+---
+title: "gitlab-ci"
+path: /ai-sre/ai-sre-for-administrators/set-up-change-management/sources/gitlab-ci.md
+depth: 4
+in_degree: 3
+out_degree: 5
+images_b64: 0
+---
+### Before you beginDirect link to heading(before-you-begin)
+- **Deploy Change Investigator setup:** Build and deploy webhook integrations created in AI SRE. Go to [Deploy Change Investigator](../../../../ai-sre/ai-sre-for-administrators/set-up-change-management/deploy-change-investigator.md) to create webhook endpoints.
+- **GitLab project access:** Maintainer role to edit `.gitlab-ci.yml` and configure CI/CD variables.
+- **Webhook URLs:** Build and deploy webhook URLs from the AI SRE integrations page.
+* * *
+
+### Store webhook URLs as CI/CD variablesDirect link to heading(store-webhook-urls-as-cicd-variables)
+
+Store webhook URLs securely in GitLab CI/CD variables:
+1. In your project, go to **Settings** > **CI/CD**.
+2. Expand the **Variables** section.
+3. Click **Add variable**.
+4. Configure build webhook:
+  - **Key:** `AISRE_BUILD_WEBHOOK_URL`
+  - **Value:** Build webhook URL from AI SRE
+  - **Type:** Variable
+  - **Flags:** Protect variable, Mask variable
+5. Click **Add variable**.
+6. Repeat for deploy webhook:
+  - **Key:** `AISRE_DEPLOY_WEBHOOK_URL`
+  - **Value:** Deploy webhook URL from AI SRE
+* * *
+
+### Configure build webhooksDirect link to heading(configure-build-webhooks)
+
+Add a webhook notification job to your pipeline after build completes.
+
+#### Docker build pipelineDirect link to heading(docker-build-pipeline)
+* * *
+
+### GitLab CI predefined variablesDirect link to heading(gitlab-ci-predefined-variables)
+
+GitLab CI provides these predefined variables automatically:
+
+Variable
+
+Description
+
+Example
+
+`CI_COMMIT_SHA`
+
+Full commit SHA
+
+`1ecfd275763eff1d6b4844ea3168962458c9f27a`
+
+`CI_COMMIT_SHORT_SHA`
+
+Short commit SHA \(first 8 characters\)
+
+`1ecfd275`
+
+`CI_COMMIT_REF_NAME`
+
+Branch or tag name
+
+`main`
+
+`CI_PROJECT_PATH`
+
+Project path with namespace
+
+`group/project`
+
+`CI_PROJECT_NAME`
+
+Project name only
+
+`project`
+
+`CI_PROJECT_URL`
+
+Full project URL
+
+`https://gitlab.com/group/project`
+
+`CI_PIPELINE_ID`
+
+Unique pipeline ID
+
+`1234567`
+
+`CI_REGISTRY`
+
+GitLab Container Registry URL
+
+`registry.gitlab.com`
+
+Access variables using shell syntax: `$CI_COMMIT_SHA` or `${CI_COMMIT_SHA}`
+* * *
+
+### Configure deploy webhooksDirect link to heading(configure-deploy-webhooks)
+
+Add webhook notification jobs to deployment pipelines after deployment completes.
+
+#### Kubernetes deployment pipelineDirect link to heading(kubernetes-deployment-pipeline)
+
+**DEPLOY STATUS IS RECORDED AS SUCCESS**
+
+The stock Harness Deployment template records every deploy activity as `success`. Sending a `FAILURE` status is accepted but does not create a failed-deployment record. Keep the failure job if you want the deploy event captured, but do not rely on the status value to distinguish failed deploys.
+* * *
+
+### Job execution conditionsDirect link to heading(job-execution-conditions)
+
+Control when jobs execute using `when` and `only` keywords:
+
+Keyword
+
+Purpose
+
+`when: on_success`
+
+Run if previous jobs succeeded
+
+`when: on_failure`
+
+Run if previous jobs failed
+
+`when: always`
+
+Run regardless of previous job status
+
+`when: manual`
+
+Require manual trigger
+
+`only: [main]`
+
+Run only on specified branches
+
+`except: [develop]`
+
+Skip on specified branches
+
+Example with conditions:
+* * *
+
+### Multi-service deploymentsDirect link to heading(multi-service-deployments)
+
+For pipelines that deploy multiple services, send all services in one webhook:
+* * *
+
+### Reusable templatesDirect link to heading(reusable-templates)
+
+Create reusable webhook notification templates using `include`:
+
+#### Create template fileDirect link to heading(create-template-file)
+
+Create `.gitlab/ci/webhook-notify.yml`:
+
+#### Use templatesDirect link to heading(use-templates)
+
+Include and extend templates in main pipeline:
+* * *
+
+### Map service and version fieldsDirect link to heading(map-service-and-version-fields)
+
+The Deploy Change Investigator requires exact matches between build and deploy webhooks:
+
+Build webhook
+
+Deploy webhook
+
+Must match
+
+`service.name`
+
+`services[].service`
+
+Required
+
+`artifact.version` or `service.version`
+
+`services[].version`
+
+Use the same variable \(`$CI_COMMIT_SHORT_SHA`\) in both build and deploy webhooks to ensure versions match.
+* * *
+
+### Test webhooksDirect link to heading(test-webhooks)
+
+#### Test build webhookDirect link to heading(test-build-webhook)
+
+Trigger a build and confirm the webhook reaches AI SRE:
+1. Push a commit or create a merge request.
+2. Check the pipeline job logs for the `notify-build` job.
+3. Verify the curl command executed successfully.
+4. In the AI SRE left navigation, go to **Integrations**.
+5. Click the **More** icon \(**...**\) on the BUILD integration.
+6. Select **Debug**.
+7. Verify the webhook appears with correct payload.
+
+#### Test deploy webhookDirect link to heading(test-deploy-webhook)
+
+Trigger a deployment and confirm the webhook reaches AI SRE:
+1. Trigger the deployment pipeline.
+2. Check the `notify-deploy` job logs.
+3. In the AI SRE left navigation, go to **Integrations**.
+4. Click the **More** icon \(**...**\) on the DEPLOY integration.
+5. Select **Debug**.
+6. Verify the webhook appears.
+
+#### Verify correlationDirect link to heading(verify-correlation)
+
+After sending both webhooks:
+1. In the AI SRE left navigation, go to **Change Management**.
+2. Deployments should appear linked to builds.
+3. Click a deployment to see artifact versions and commit information.
+* * *
+
+### TroubleshootingDirect link to heading(troubleshooting)
+
+GitLab CI webhook not received in AI SRE
+
+Confirm the CI/CD variable AISRE\_BUILD\_WEBHOOK\_URL or AISRE\_DEPLOY\_WEBHOOK\_URL is configured, verify the curl command runs in the job logs, ensure GitLab runners allow outbound HTTPS, and check the JSON payload for syntax errors. Test manually with curl -v -X POST against the webhook URL.
+
+GitLab CI deployments not linked to builds in AI SRE
+
+Make sure services\[\].service in the deploy webhook exactly matches service.name in the build webhook, and services\[\].version exactly matches the build webhook version. Confirm both webhooks were sent successfully by checking the Debug view.
+
+GitLab CI shell variable interpolation issues in webhook JSON
+
+Shell variables may not expand in JSON. Use the quote pattern \\"'\\"$VARIABLE\\"'\\" for proper JSON escaping, for example \\"service\\": \\"'\\"$CI\_PROJECT\_NAME\\"'\\".
+
+GitLab CI job fails with a protected variable when sending webhooks
+
+Protected variables are only available on protected branches. Either unprotect the variable or restrict webhook jobs to protected branches using an only clause such as main or /^release\\\\/.\*$/.
+* * *
+
+### Next stepsDirect link to heading(next-steps)
+- Go to [Deploy Change Investigator](../../../../ai-sre/ai-sre-for-administrators/set-up-change-management/deploy-change-investigator.md) for complete setup instructions.
+- Go to [AI Agent RCA](../../../../ai-sre/ai-sre-for-incident-responders/use-ai-agents/rca-change-agent.md) to learn how the AI agent uses change detection during incidents.
+- Go to [Configure Jenkins](../../../../ai-sre/ai-sre-for-administrators/set-up-change-management/sources/jenkins.md) for webhook setup in Jenkins pipelines.
+
+| [Previous GitHub Actions](../../../../ai-sre/ai-sre-for-administrators/set-up-change-management/sources/github-actions.md) | [Next Harness Code](../../../../ai-sre/ai-sre-for-administrators/set-up-change-management/sources/harness-code.md) |
+
+Last updated 7 days ago
+
+Was this helpful?
+```php
+stages:
+ - build
+ - notify
+
+variables:
+ REGISTRY: registry.gitlab.com
+ IMAGE_NAME: $CI_PROJECT_PATH
+
+build:
+ stage: build
+ image: docker:24.0.5
+ services:
+  - docker:24.0.5-dind
+ before_script:
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+ script:
+  - docker build -t $REGISTRY/$IMAGE_NAME:$CI_COMMIT_SHORT_SHA .
+  - docker push $REGISTRY/$IMAGE_NAME:$CI_COMMIT_SHORT_SHA
+ only:
+  - main
+  - develop
+
+    -H "Content-Type: application/json" \
+
+    -d '{
+     "artifact": {
+      "name": "'"$REGISTRY/$IMAGE_NAME"'",
+      "version": "'"$CI_COMMIT_SHORT_SHA"'"
+     },
+     "source": {
+      "commitSha": "'"$CI_COMMIT_SHA"'",
+      "kind": "branch",
+      "value": "'"$CI_COMMIT_REF_NAME"'",
+      "repository_url": "'"$CI_PROJECT_URL"'"
+     },
+     "service": {
+      "name": "'"$CI_PROJECT_NAME"'",
+      "version": "'"$CI_COMMIT_SHORT_SHA"'"
+     },
+     "buildId": "'"$CI_PIPELINE_ID"'"
+    }'
+ dependencies:
+  - build
+ only:
+  - main
+  - develop
+ when: on_success
+```
+```php
+stages:
+ - build
+ - deploy
+ - notify
+
+variables:
+ KUBE_NAMESPACE: production
+ SERVICE_NAME: myapp
+
+deploy-production:
+ stage: deploy
+ image: bitnami/kubectl:latest
+ script:
+  - kubectl config use-context $KUBE_CONTEXT
+  - kubectl set image deployment/$SERVICE_NAME
+    $SERVICE_NAME=$REGISTRY/$IMAGE_NAME:$CI_COMMIT_SHORT_SHA
+    -n $KUBE_NAMESPACE
+  - kubectl rollout status deployment/$SERVICE_NAME
+    -n $KUBE_NAMESPACE
+    --timeout=5m
+ environment:
+  name: production
+ only:
+  - main
+
+notify-deploy-success:
+ stage: notify
+ image: curlimages/curl:latest
+ script:
+  - |
+   curl -X POST "$AISRE_DEPLOY_WEBHOOK_URL" \
+
+    -d '{
+     "services": [{
+      "service": "'"$SERVICE_NAME"'",
+      "version": "'"$CI_COMMIT_SHORT_SHA"'"
+     }],
+     "environments": ["production"],
+     "changeId": "'"$CI_PIPELINE_ID"'",
+     "status": "SUCCESS",
+     "deployedBy": "'"$GITLAB_USER_LOGIN"'",
+     "deployTimestamp": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'"
+    }'
+ dependencies:
+  - deploy-production
+ environment:
+  name: production
+ only:
+  - main
+ when: on_success
+
+notify-deploy-failure:
+ stage: notify
+ image: curlimages/curl:latest
+ script:
+  - |
+   curl -X POST "$AISRE_DEPLOY_WEBHOOK_URL" \
+
+    -d '{
+     "services": [{
+      "service": "'"$SERVICE_NAME"'",
+      "version": "'"$CI_COMMIT_SHORT_SHA"'"
+     }],
+     "environments": ["production"],
+     "changeId": "'"$CI_PIPELINE_ID"'",
+     "status": "FAILURE",
+     "deployedBy": "'"$GITLAB_USER_LOGIN"'",
+     "deployTimestamp": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'"
+    }'
+ dependencies:
+  - deploy-production
+ environment:
+  name: production
+ only:
+  - main
+ when: on_failure
+```
+```bash
+notify-always:
+ stage: notify
+ script:
+  - echo "Pipeline finished"
+ when: always
+
+notify-success:
+ stage: notify
+ script:
+  - curl -X POST $WEBHOOK_URL -d '{"status": "SUCCESS"}'
+ when: on_success
+
+notify-failure:
+ stage: notify
+ script:
+  - curl -X POST $WEBHOOK_URL -d '{"status": "FAILURE"}'
+ when: on_failure
+```
+```php
+notify-deploy:
+ stage: notify
+ image: curlimages/curl:latest
+ script:
+  - |
+   curl -X POST "$AISRE_DEPLOY_WEBHOOK_URL" \
+
+    -d '{
+     "services": [
+      {"service": "frontend", "version": "'"$FRONTEND_VERSION"'"},
+      {"service": "backend", "version": "'"$BACKEND_VERSION"'"},
+      {"service": "worker", "version": "'"$WORKER_VERSION"'"}
+     ],
+     "environments": ["production"],
+     "changeId": "'"$CI_PIPELINE_ID"'",
+     "status": "SUCCESS",
+     "deployedBy": "'"$GITLAB_USER_LOGIN"'",
+     "deployTimestamp": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'"
+    }'
+ when: on_success
+```
+```php
+.notify-build:
+ stage: notify
+ image: curlimages/curl:latest
+ script:
+  - |
+   curl -X POST "$AISRE_BUILD_WEBHOOK_URL" \
+
+    -d '{
+     "artifact": {"name": "'"$REGISTRY/$IMAGE_NAME"'", "version": "'"$VERSION"'"},
+     "source": {
+      "commitSha": "'"$CI_COMMIT_SHA"'",
+      "kind": "branch",
+      "value": "'"$CI_COMMIT_REF_NAME"'",
+      "repository_url": "'"$CI_PROJECT_URL"'"
+     },
+     "service": {"name": "'"$SERVICE_NAME"'", "version": "'"$VERSION"'"},
+     "buildId": "'"$CI_PIPELINE_ID"'"
+    }'
+ when: on_success
+
+    -d '{
+     "services": [{"service": "'"$SERVICE_NAME"'", "version": "'"$VERSION"'"}],
+     "environments": ["'"$ENVIRONMENT"'"],
+     "changeId": "'"$CI_PIPELINE_ID"'",
+     "status": "SUCCESS",
+     "deployedBy": "'"$GITLAB_USER_LOGIN"'",
+     "deployTimestamp": "'$(date -u +%Y-%m-%dT%H:%M:%SZ)'"
+    }'
+ when: on_success
+```
+```php
+include:
+ - local: '.gitlab/ci/webhook-notify.yml'
+
+notify-build:
+ extends: .notify-build
+ variables:
+  SERVICE_NAME: $CI_PROJECT_NAME
+  VERSION: $CI_COMMIT_SHORT_SHA
+
+notify-deploy:
+ extends: .notify-deploy
+ variables:
+  SERVICE_NAME: $CI_PROJECT_NAME
+  VERSION: $CI_COMMIT_SHORT_SHA
+  ENVIRONMENT: production
+```
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+Send build and deployment data from GitLab CI/CD pipelines to the [Deploy Change Investigator](../../../../ai-sre/ai-sre-for-administrators/set-up-change-management/deploy-change-investigator.md) using webhook jobs.

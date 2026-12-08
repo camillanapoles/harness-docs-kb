@@ -1,0 +1,17 @@
+---
+title: "secrets-management"
+path: /harness-platform/new-experience/harness-platform-resources/secrets/secrets-management.md
+depth: 4
+in_degree: 3
+out_degree: 16
+images_b64: 0
+---
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+| [Harness secrets management overview](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/harness-secret-manager-overview.md) | [Add an AWS secrets manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/add-an-aws-secret-manager.md) | [Add an AWS KMS secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/add-an-aws-kms-secrets-manager.md) | [Add a Google Cloud secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/add-a-google-cloud-secret-manager.md) | [Add Google KMS as a Harness secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/add-google-kms-secrets-manager.md) | [Secret Manager Template Reconciliation](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/reconcilation-of-secret-manager-template.md) | [Add a HashiCorp Vault secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/add-hashicorp-vault.md) | [Add an Azure Key Vault secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/azure-key-vault.md) | [Add a custom secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/custom-secret-manager.md) | [Add a CyberArk Conjur custom secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/add-a-cyberark-conjur-custom-secret-manager.md) | [Disable built-in secret manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/disable-harness-secret-manager.md) | [Reference existing secret manager secrets](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/reference-existing-secret-manager-secrets.md) | [Reference Secret in Custom Secret Manager](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/reference-secrets-in-custom-sm.md) | [Secrets and log sanitization](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/secrets-and-log-sanitization.md) | [Store authentication credentials](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/store-authentication-credentials.md) |
+
+| [Previous Add WinRM keys](../../../../harness-platform/new-experience/harness-platform-resources/secrets/add-winrm-keys.md) | [Next Harness secrets management overview](../../../../harness-platform/new-experience/harness-platform-resources/secrets/secrets-management/harness-secret-manager-overview.md) |
+
+Last updated 1 month ago
+
+Was this helpful?

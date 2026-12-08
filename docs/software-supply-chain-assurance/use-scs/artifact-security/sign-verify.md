@@ -1,0 +1,8 @@
+---
+title: "sign-verify"
+path: /software-supply-chain-assurance/use-scs/artifact-security/sign-verify.md
+depth: 3
+in_degree: 1
+out_degree: 0
+images_b64: 0
+---

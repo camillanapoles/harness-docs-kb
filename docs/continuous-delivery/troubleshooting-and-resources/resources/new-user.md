@@ -1,0 +1,17 @@
+---
+title: "new-user"
+path: /continuous-delivery/troubleshooting-and-resources/resources/new-user.md
+depth: 3
+in_degree: 2
+out_degree: 18
+images_b64: 0
+---
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+| [Harness deployments onboarding path](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/onboarding-path.md) | [2. Administrator Day-to-Day Guide](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/rampup-admin.md) | [Developer day-to-day guide](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/rampup-dev.md) | [4. Deployment Pipeline Modeling Overview](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/cd-pipeline-modeling-overview.md) | [5. Deployment Pipeline Execution Walkthrough](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/pipeline-execution-walkthrough.md) | [Deployment pipeline design guide](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/pipeline-design-guide.md) | [Deployment template design guide](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/rampup-templates.md) | [Convert a Jenkins pipeline to Harness deployments](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/convert-jenkins-pipeline-to-harness.md) | [Migrate GitHub Actions to Harness deployments](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/migrate-github-action-to-harness.md) | [10. Keep Your Deployment Pipelines DRY](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/rampup-dry.md) | [Manage Harness deployment resources in Git](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/manage-cd-in-git.md) | [12. Manage Deployment Input Sets at Scale](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/manage-inputsets-at-scale.md) | [13. Prevent Devs from Deploying to Higher-Level Environments](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/prevent-devs-deploying-higher-env.md) | [14. MS Teams Notification Setup for Deploy Events and Approvals](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/ms-teams-notification-for-events-approvals.md) | [15. Deployment Automation with the Terraform Provider](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/rampup-terraform-provider.md) | [Terraform module operationalization for Harness deployments](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/terraform-module-operationalization.md) | [Back up Harness deployments in Git using Git Experience and Terraform](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/backup-harness-in-git.md) |
+
+| [Previous Resources](../../../continuous-delivery/troubleshooting-and-resources/resources.md) | [Next Harness deployments onboarding path](../../../continuous-delivery/troubleshooting-and-resources/resources/new-user/onboarding-path.md) |
+
+Last updated 1 month ago
+
+Was this helpful?

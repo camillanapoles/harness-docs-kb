@@ -1,0 +1,40 @@
+---
+title: "security"
+path: /open-source/use-harness-open-source/repositories-1/security.md
+depth: 3
+in_degree: 4
+out_degree: 2
+images_b64: 0
+---
+## Secret ScanningDirect link to heading(secret-scanning)
+
+In Harness Open Source, you can use the integrated [Gitleaks](https://github.com/gitleaks/gitleaks) tool to block secrets like passwords, API keys, and tokens from being pushed to your Git repositories. Enabling secret scanning for individual repositories ensures that any attempt to push a commit containing a [recognized secret pattern](https://github.com/gitleaks/gitleaks/blob/master/config/gitleaks.toml) is denied. This is essential for maintaining the security of your codebase.
+
+Harness Open Source Secret Scanning scans *only new/changed code* in commits that users attempt to push *after* you enable Secret Scanning on a repo. Secrets in existing/unchanged code aren't detected.
+
+To enable Secret Scanning:
+1. Go to the repository where you want to enable secret scanning and select **Settings**.
+2. Select the **Security** tab.
+3. Enable **Secret Scanning**.
+4. Select **Save**.
+5. Repeat to enable Secret Scanning on additional repos.
+
+### Bypass or ignore detected secretsDirect link to heading(bypass-or-ignore-detected-secrets)
+
+Bypassing/ignoring detected secrets is not recommended unless you are certain the detected secret doesn't represent a potential vulnerability, such as test data containing fake secrets.
+
+If you want to bypass Gitleaks and knowingly commit a recognized secret, you have two options:
+- Add `gitleaks:allow` as a comment in your code.
+- Create a `.gitleaksignore` file.
+
+For more information, refer to the [Gitleaks README](https://github.com/gitleaks/gitleaks?tab=readme-ov-file#additional-configuration).
+
+| [Previous Webhooks](../../../open-source/use-harness-open-source/repositories-1/webhooks.md) | [Next Guides](../../../open-source/use-harness-open-source/repositories-1/guides.md) |
+
+Last updated 2 months ago
+
+Was this helpful?
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.

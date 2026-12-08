@@ -1,0 +1,453 @@
+---
+title: "coverage"
+path: /sast-and-sca/prezero/product-information/coverage.md
+depth: 3
+in_degree: 5
+out_degree: 2
+images_b64: 0
+---
+## Bug Classes of VulnerabilitiesDirect link to heading(bug-classes-of-vulnerabilities)
+- Authentication Bypass
+- Buffer Overflow
+- CRLF Injection
+- CSS Injection
+- Client Side Injection
+- Command Injection
+- Credential Leak
+- Cross-Site Request Forgery
+- Cross-Site Scripting
+- Cryptography
+- Dangling Pointer
+- Denial of Service
+- Deprecated Function Use
+- Deserialization
+- Directory Listing
+- Directory Traversal
+- Double Free
+- Error Handling
+- Fingerprinting
+- Format String Attack
+- Hardcoded Credentials
+- Header Injection
+- Insecure Authentication
+- Insecure Content Provider
+- Insecure Data Storage
+- Insecure Direct Object Reference
+- Insecure File Provider Paths
+- Insecure Output Handling
+- Integer Overflow
+- Intent Redirection
+- Invalid Certificate Validation
+- JSON Injection
+- LDAP Injection
+- Log Forging
+- Logical Error
+- Loose File Permissions
+- Mail Injection
+- NoSQL Injection
+- Open Redirect
+- Phishing
+- Potential Buffer Overflow
+- Potential CSS Injection
+- Potential Cross-Site Scripting
+- Privilege Escalation
+- Prompt Injection
+- Prototype Pollution
+- Race Condition
+- Regex Injection
+- Remote Code Execution
+- Remote Resource Loading
+- SQL Injection
+- Second Order SQL Injection
+- Security Best Practices
+- Security Misconfiguration
+- Sensitive Data Exposure
+- Sensitive Data Leak
+- Server-Side Request Forgery
+- Session Injection
+- Tabnabbing
+- Template Injection
+- Timing Attack
+- Undefined Behavior
+- Unsafe Lambda Call
+- Unsafe RPC Call
+- Unsafe Reflection
+- Use After Free
+- Weak Cipher
+- Weak Hash
+- Weak Random
+- Weak Secret Storage
+- XML External Entities
+- XPath Injection
+
+## SecretsDirect link to heading(secrets)
+- Access ID
+- Access Token
+- Amazon
+- API Gateway
+- API Key
+- ARN Token
+- Artifactory
+- CloudFront
+- Credit Card Number
+- Crypto
+- Drive API Key
+- Drive OAuth
+- ECommerce
+- Email Address
+- Finance
+- GitHub
+- Gmail API Key
+- Gmail OAuth
+- Google
+- Google Cloud Platform API Key
+- IaaS
+- Infra
+- JWT
+- Mailgun
+- PaaS
+- Password
+- Picatic
+- PII
+- RDS
+- Restricted API Key
+- RKCS8
+- RSA
+- S3 Bucket
+- S3 Object Bucket
+- Secret
+- Slack
+- Social Media
+- Stripe
+- Telephone
+- URI
+- User
+- Webhook
+- YouTube API Key
+- YouTube OAuth
+
+## Common Weakness Enumeration \(CWE\) CategoriesDirect link to heading(common-weakness-enumeration-cwe-categories)
+<details>
+<summary>Menu</summary>
+
+- [20](https://cwe.mitre.org/data/definitions/20.md): Improper Input Validation
+- [22](https://cwe.mitre.org/data/definitions/22.md): Improper Limitation of a Pathname to a Restricted Directory
+- [23](https://cwe.mitre.org/data/definitions/23.md): Relative Path Traversal
+- [74](https://cwe.mitre.org/data/definitions/74.md): Improper Neutralization of Special Elements in Output Used by a Downstream Component
+- [77](https://cwe.mitre.org/data/definitions/77.md): Improper Neutralization of Special Elements used in a Command
+- [78](https://cwe.mitre.org/data/definitions/78.md): Improper Neutralization of Special Elements used in an OS Command
+- [79](https://cwe.mitre.org/data/definitions/79.md): Improper Neutralization of Input During Web Page Generation
+- [89](https://cwe.mitre.org/data/definitions/89.md): Improper Neutralization of Special Elements used in an SQL Command
+- [90](https://cwe.mitre.org/data/definitions/90.md): Improper Neutralization of Special Elements used in an LDAP Query
+- [91](https://cwe.mitre.org/data/definitions/91.md): XML Injection
+- [93](https://cwe.mitre.org/data/definitions/93.md): Improper Neutralization of CRLF Sequences
+- [94](https://cwe.mitre.org/data/definitions/94.md): Improper Control of Generation of Code
+- [98](https://cwe.mitre.org/data/definitions/98.md): Improper Control of Filename for Include/Require Statement in PHP Program
+- [111](https://cwe.mitre.org/data/definitions/111.md): Direct Use of Unsafe JNI
+- [113](https://cwe.mitre.org/data/definitions/113.md): Improper Neutralization of CRLF Sequences in HTTP Headers
+- [114](https://cwe.mitre.org/data/definitions/114.md): Process Control
+- [117](https://cwe.mitre.org/data/definitions/117.md): Improper Output Neutralization for Logs
+- [121](https://cwe.mitre.org/data/definitions/121.md): Stack-based Buffer Overflow
+- [122](https://cwe.mitre.org/data/definitions/122.md): Heap-based Buffer Overflow
+- [125](https://cwe.mitre.org/data/definitions/125.md): Out-of-bounds Read
+- [129](https://cwe.mitre.org/data/definitions/129.md): Improper Validation of Array Index
+- [131](https://cwe.mitre.org/data/definitions/131.md): Incorrect Calculation of Buffer Size
+- [134](https://cwe.mitre.org/data/definitions/134.md): Use of Externally-Controlled Format String
+- [143](https://cwe.mitre.org/data/definitions/143.md): Improper Neutralization of Record Delimiters
+- [159](https://cwe.mitre.org/data/definitions/159.md): Improper Handling of Invalid Use of Special Elements
+- [190](https://cwe.mitre.org/data/definitions/190.md): Integer Overflow or Wraparound
+- [200](https://cwe.mitre.org/data/definitions/200.md): Exposure of Sensitive Information to an Unauthorized Actor
+- [201](https://cwe.mitre.org/data/definitions/201.md): Insertion of Sensitive Information Into Sent Data
+- [208](https://cwe.mitre.org/data/definitions/208.md): Observable Timing Discrepancy
+- [242](https://cwe.mitre.org/data/definitions/242.md): Use of Inherently Dangerous Function
+- [259](https://cwe.mitre.org/data/definitions/259.md): Use of Hard-coded Password
+- [271](https://cwe.mitre.org/data/definitions/271.md): Privilege Dropping / Lowering Errors
+- [272](https://cwe.mitre.org/data/definitions/272.md): Least Privilege Violation
+- [276](https://cwe.mitre.org/data/definitions/276.md): Incorrect Default Permissions
+- [284](https://cwe.mitre.org/data/definitions/284.md): Improper Access Control
+- [287](https://cwe.mitre.org/data/definitions/287.md): Improper Authentication
+- [288](https://cwe.mitre.org/data/definitions/288.md): Authentication Bypass Using an Alternate Path or Channel
+- [290](https://cwe.mitre.org/data/definitions/290.md): Authentication Bypass by Spoofing
+- [295](https://cwe.mitre.org/data/definitions/295.md): Improper Certificate Validation
+- [306](https://cwe.mitre.org/data/definitions/306.md): Missing Authentication for Critical Functionality
+- [312](https://cwe.mitre.org/data/definitions/312.md): Cleartext Storage of Sensitive Information
+- [319](https://cwe.mitre.org/data/definitions/319.md): Cleartext Transmission of Sensitive Information
+- [327](https://cwe.mitre.org/data/definitions/327.md): Use of a Broken or Risky Cryptographic Algorithm
+- [328](https://cwe.mitre.org/data/definitions/328.md): Use of Weak Hash
+- [330](https://cwe.mitre.org/data/definitions/330.md): Use of Insufficiently Random Values
+- [338](https://cwe.mitre.org/data/definitions/338.md): Use of Cryptographically Weak Pseudo-Random Number Generator \(PRNG\)
+- [346](https://cwe.mitre.org/data/definitions/346.md): Origin Validation Error
+- [347](https://cwe.mitre.org/data/definitions/347.md): Improper Verification of Cryptographic Signature
+- [352](https://cwe.mitre.org/data/definitions/352.md): Cross-Site Request Forgery
+- [359](https://cwe.mitre.org/data/definitions/359.md): Exposure of Private Personal Information to an Unauthorized Actor
+- [367](https://cwe.mitre.org/data/definitions/367.md): Time-of-check Time-of-use \(TOCTOU\) Race Condition
+- [382](https://cwe.mitre.org/data/definitions/382.md): J2EE Bad Practices: Use of System.exit\(\)
+- [383](https://cwe.mitre.org/data/definitions/383.md): J2EE Bad Practices: Direct Use of Threads
+- [384](https://cwe.mitre.org/data/definitions/384.md): Session Fixation
+- [391](https://cwe.mitre.org/data/definitions/391.md): Unchecked Error Condition
+- [397](https://cwe.mitre.org/data/definitions/397.md): Declaration of Throws for Generic Exception
+- [400](https://cwe.mitre.org/data/definitions/400.md): Uncontrolled Resource Consumption
+- [401](https://cwe.mitre.org/data/definitions/401.md): Missing Release of Memory after Effective Lifetime
+- [409](https://cwe.mitre.org/data/definitions/409.md): Improper Handling of Highly Compressed Data \(Data Amplification\)
+- [415](https://cwe.mitre.org/data/definitions/415.md): Double Free
+- [416](https://cwe.mitre.org/data/definitions/416.md): Use After Free
+- [419](https://cwe.mitre.org/data/definitions/419.md): Unprotected Primary Channel
+- [434](https://cwe.mitre.org/data/definitions/434.md): Unrestricted Upload of File with Dangerous Type
+- [441](https://cwe.mitre.org/data/definitions/441.md): Unintended Proxy or Intermediary
+- [470](https://cwe.mitre.org/data/definitions/470.md): Use of Externally-Controlled Input to Select Classes or Code
+- [477](https://cwe.mitre.org/data/definitions/477.md): Use of Obsolete Function
+- [486](https://cwe.mitre.org/data/definitions/486.md): Comparison of Classes by Name
+- [489](https://cwe.mitre.org/data/definitions/489.md): Active Debug Code
+- [497](https://cwe.mitre.org/data/definitions/497.md): Exposure of Sensitive System Information to an Unauthorized Control Sphere
+- [502](https://cwe.mitre.org/data/definitions/502.md): Deserialization of Untrusted Data
+- [522](https://cwe.mitre.org/data/definitions/522.md): Insufficiently Protected Credentials
+- [548](https://cwe.mitre.org/data/definitions/548.md): Exposure of Information Through Directory Listing
+- [550](https://cwe.mitre.org/data/definitions/550.md): Server-generated Error Message Containing Sensitive Information
+- [552](https://cwe.mitre.org/data/definitions/552.md): Files or Directories Accessible to External Parties
+- [562](https://cwe.mitre.org/data/definitions/562.md): Return of Stack Variable Address
+- [565](https://cwe.mitre.org/data/definitions/565.md): Reliance on Cookies without Validation and Integrity Checking
+- [570](https://cwe.mitre.org/data/definitions/570.md): Expression is Always False
+- [571](https://cwe.mitre.org/data/definitions/571.md): Expression is Always True
+- [601](https://cwe.mitre.org/data/definitions/601.md): URL Redirection to Untrusted Site
+- [605](https://cwe.mitre.org/data/definitions/605.md): Multiple Binds to the Same Port
+- [611](https://cwe.mitre.org/data/definitions/611.md): Improper Restriction of XML External Entity Reference
+- [613](https://cwe.mitre.org/data/definitions/613.md): Insufficient Session Expiration
+- [614](https://cwe.mitre.org/data/definitions/614.md): Sensitive Cookie in HTTPS Session Without 'Secure' Attribute
+- [639](https://cwe.mitre.org/data/definitions/639.md): Authorization Bypass Through User-Controlled Key
+- [641](https://cwe.mitre.org/data/definitions/641.md): Improper Restriction of Names for Files and Other Resources
+- [643](https://cwe.mitre.org/data/definitions/643.md): Improper Neutralization of Data within XPath Expressions
+- [676](https://cwe.mitre.org/data/definitions/676.md): Use of Potentially Dangerous Function
+- [680](https://cwe.mitre.org/data/definitions/680.md): Integer Overflow to Buffer Overflow
+- [693](https://cwe.mitre.org/data/definitions/693.md): Protection Mechanism Failure
+- [705](https://cwe.mitre.org/data/definitions/705.md): Incorrect Control Flow Scoping
+- [758](https://cwe.mitre.org/data/definitions/758.md): Reliance on Undefined, Unspecified, or Implementation-Defined Behavior
+- [759](https://cwe.mitre.org/data/definitions/759.md): Use of a One-Way Hash without a Salt
+- [760](https://cwe.mitre.org/data/definitions/760.md): Use of a One-Way Hash with a Predictable Salt
+- [776](https://cwe.mitre.org/data/definitions/776.md): Improper Restriction of Recursive Entity References in DTDs
+- [784](https://cwe.mitre.org/data/definitions/784.md): Reliance on Cookies without Validation and Integrity Checking in a Security Decision
+- [798](https://cwe.mitre.org/data/definitions/798.md): Use of Hard-coded Credentials
+- [830](https://cwe.mitre.org/data/definitions/830.md): Inclusion of Web Functionality from an Untrusted Source
+- [910](https://cwe.mitre.org/data/definitions/910.md): Use of Expired File Descriptor
+- [916](https://cwe.mitre.org/data/definitions/916.md): Use of Password Hash With Insufficient Computational Effort
+- [917](https://cwe.mitre.org/data/definitions/917.md): Improper Neutralization of Special Elements used in an Expression Language Statement
+- [918](https://cwe.mitre.org/data/definitions/918.md): Server-Side Request Forgery
+- [927](https://cwe.mitre.org/data/definitions/927.md): Use of Implicit Intent for Sensitive Communication
+- [933](https://cwe.mitre.org/data/definitions/933.md): OWASP Top Ten 2013 Category A5 - Security Misconfiguration
+- [940](https://cwe.mitre.org/data/definitions/940.md): Improper Verification of Source of a Communication Channel
+- [942](https://cwe.mitre.org/data/definitions/942.md): Permissive Cross-domain Security Policy with Untrusted Domains
+- [943](https://cwe.mitre.org/data/definitions/943.md): Improper Neutralization of Special Elements in Data Query Logic
+- [1004](https://cwe.mitre.org/data/definitions/1004.md): Sensitive Cookie Without 'HttpOnly' Flag
+- [1021](https://cwe.mitre.org/data/definitions/1021.md): Improper Restriction of Rendered UI Layers or Frames
+- [1120](https://cwe.mitre.org/data/definitions/1120.md): Excessive Code Complexity
+- [1126](https://cwe.mitre.org/data/definitions/1126.md): Declaration of Variable with Unnecessarily Wide Scope
+- [1204](https://cwe.mitre.org/data/definitions/1204.md): Generation of Weak Initialization Vector \(IV\)
+- [1220](https://cwe.mitre.org/data/definitions/1220.md): Insufficient Granularity of Access Control
+- [1240](https://cwe.mitre.org/data/definitions/1240.md): Use of a Cryptographic Primitive with a Risky Implementation
+- [1321](https://cwe.mitre.org/data/definitions/1321.md): Improperly Controlled Modification of Object Prototype Attributes
+- [1322](https://cwe.mitre.org/data/definitions/1322.md): Use of Blocking Code in Single-threaded, Non-blocking Context
+- [1333](https://cwe.mitre.org/data/definitions/1333.md): Inefficient Regular Expression Complexity
+- [1336](https://cwe.mitre.org/data/definitions/1336.md): Improper Neutralization of Special Elements Used in a Template Engine
+- [1426](https://cwe.mitre.org/data/definitions/1426.md): Improper Validation of Generative AI Output
+- [1427](https://cwe.mitre.org/data/definitions/1427.md): Improper Neutralization of Input Used for LLM Prompting
+
+</details>
+
+
+## OWASP Top 10 CategoriesDirect link to heading(owasp-top-10-categories)
+<details>
+<summary>Links</summary>
+
+- A01:2025 - [Broken Access Control](https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/)
+- A02:2025 - [Security Misconfiguration](https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/)
+- A03:2025 - [Software Supply Chain Failures](https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/)
+- A04:2025 - [Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
+- A05:2025 - [Injection](https://owasp.org/Top10/2025/A05_2025-Injection/)
+- A06:2025 - [Insecure Design](https://owasp.org/Top10/2025/A06_2025-Insecure_Design/)
+- A07:2025 - [Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)
+- A08:2025 - [Software or Data Integrity Failures](https://owasp.org/Top10/2025/A08_2025-Software_or_Data_Integrity_Failures/)
+- A09:2025 - [Security Logging and Alerting Failures](https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/)
+- A10:2025 - [Mishandling of Exceptional Conditions](https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)
+- LLM01:2026 - [Prompt Injection](https://genai.owasp.org/llm-top-10/)
+- LLM05:2026 - [Data and Model Poisoning](https://genai.owasp.org/llm-top-10/)
+- MCP05:2025 - [Command Injection & Execution](https://owasp.github.io/www-project-mcp-top-10/2025/MCP05-2025%E2%80%93Command-Injection&Execution)
+- MCP10:2025 - [Context Injection & Over-Sharing](https://owasp.github.io/www-project-mcp-top-10/2025/MCP10-2025%E2%80%93ContextInjection&OverSharing)
+
+</details>
+
+
+## TerraformDirect link to heading(terraform)
+- **AdminPolicyDocument:** Ensure IAM policies that allow full administrative privileges are not created.
+- **AKSApiServerAuthorizedIpRanges:** Ensure AKS has an API Server Authorized IP Ranges enabled.
+- **AKSDashboardDisabled:** Ensure Kube Dashboard is disabled.
+- **AKSLoggingEnabled:** Ensure AKS logging to Azure Monitoring is Configured.
+- **AKSNetworkPolicy:** Ensure AKS cluster has Network Policy configured.
+- **AKSRbacEnabled:** Ensure AKS cluster has Network Policy configured.
+- **ALBListenerHTTPS:** Ensure ALB protocol is HTTPS.
+- **AllowedCapabilities:** CIS Benchmark 5.2.8\*\* Minimize the admission of containers with added capabilities.
+- **AllowPrivilegeEscalation:** CIS Benchmark 5.2.5\*\* Minimize the admission of containers with allowPrivilegeEscalation.
+- **APIGatewayAuthorization:** Ensure there is no open access to back-end resources through API.
+- **AppServiceAuthentication:** Ensure App Service Authentication is set on Azure App Service.
+- **AppServiceHttps20Enabled:** Ensure that `HTTP Version` is the latest if used to run the web app.
+- **AppServiceHTTPSOnly:** Ensure web app redirects all HTTP traffic to HTTPS in Azure App Service.
+- **AppServiceMinTLSVersion:** Ensure web app is using the latest version of TLS encryption.
+- **AppServieClientCertificate:** Ensure web app is using the latest version of TLS encryption.
+- **AppServieIdentity:** Ensure that Register with Azure Active Directory is enabled on App Service.
+- **AZU003:** Resource `azurerm_managed_disk.example` defines an unencrypted managed disk.
+- **AZU005:** Resource `azurerm_virtual_machine.podman` has password authentication enabled. Use SSH keys instead.
+- **AzureInstancePassword:** Ensure Azure Instance does not use basic authentication\(Use SSH Key Instead\).
+- **AzureManagedDiscEncryption:** Ensure Azure managed disk have encryption enabled.
+- **CloudfrontDistributionEncryption:** Ensure cloudfront distribution ViewerProtocolPolicy is set to HTTPS.
+- **CloudfrontDistributionLogging:** Ensure Cloudfront distribution has Access Logging enabled.
+- **CloudtrailEncryption:** Ensure CloudTrail logs are encrypted at rest using KMS CMKs.
+- **CloudtrailLogValidation:** Ensure CloudTrail log file validation is enabled.
+- **CloudtrailMultiRegion:** Ensure CloudTrail is enabled in all Regions.
+- **cloudwatchLogGroupRetention:** Ensure CloudTrail is enabled in all Regions.
+- **ContainerSecurityContext:** CIS Benchmark 5.7.3\*\* Apply Security Context to Your Pods and Containers.
+- **CPULimits:** CPU limits should be set.
+- **CPURequests:** CPU requests should be set.
+- **credentials:** Ensure no hardcoded AWS access key and secret key exists in the provider.
+- **CutsomRoleDefinitionSubscriptionOwner:** Ensure that no custom subscription owner roles are created.
+- **DefaultNamespace:** CIS Benchmark 5.7.4\*\* Kubernetes provides a default namespace, where objects are placed if no namespace is specified for them.
+- **DefaultServiceAccountBinding:** CIS Benchmark 5.1.5\*\* Ensure that default service accounts are not actively used.
+- **DockerSocketVolume:** Do not expose the Docker daemon socket to containers.
+- **DropCapabilities:** CIS Benchmark 5.2.7\*\* Do not generally permit containers with the potentially dangerous NET\_RAW capability.
+- **DynamodbRecovery:** Ensure Dynamodb point in time recovery \(backup\) is enabled.
+- **EBSEncryption:** Ensure all data stored in the EBS is securely encrypted.
+- **EC2Credentials:** Ensure no hardcoded AWS access key and secret key exists in EC2 user data.
+- **ECRImageScanning:** Ensure ECR image scanning on push is enabled.
+- **ECRImmutableTags:** Ensure ECR Image Tags are immutable.
+- **ECSClusterContainerInsights:** Ensure ECR Image Tags are immutable.
+- **EKSControlPlaneLogging:** Ensure Amazon EKS control plane logging enabled for all log types.
+- **EKSPublicAccess:** Ensure Amazon EKS public endpoint disabled.
+- **EKSPublicAccessCIDR:** Ensure Amazon EKS public endpoint not accessible to 0.0.0.0/0.
+- **EKSSecretsEncryption:** Ensure EKS Cluster has Secrets Encryption Enabled.
+- **ElasticacheReplicationGroupEncryptionAtRest:** Ensure all data stored in the Elasticache Replication Group is securely encrypted at rest.
+- **ElasticacheReplicationGroupEncryptionAtTransit:** Ensure all data stored in the Elasticache Replication Group is securely encrypted at transit.
+- **ElasticacheReplicationGroupEncryptionAtTransitAuthToken:** Ensure all data stored in the Elasticache Replication Group is securely encrypted at transit.
+- **ElasticsearchEncryption:** Ensure all data stored in the Elasticsearch is securely encrypted at rest.
+- **GKEAliasIpEnabled:** Ensure Kubernetes Cluster is created with Alias IP ranges enabled.
+- **GKEBasicAuth:** Ensure Kubernetes Cluster is created with Alias IP ranges enabled.
+- **GKEClientCertificateEnabled:** Ensure a client certificate is used by clients to authenticate to Kubernetes Engine Clusters.
+- **GKEClusterLogging:** Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters.
+- **GKEDisableLegacyAuth:** Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters.
+- **GKEHasLabels:** Ensure Kubernetes Clusters are configured with Labels.
+- **GKEMonitoringEnabled:** Ensure Stackdriver Monitoring is set to Enabled on Kubernetes Engine Clusters.
+- **GKENetworkPolicyEnabled:** Ensure Network Policy is enabled on Kubernetes Engine Clusters.
+- **GKENodePoolAutoRepairEnabled:** Ensure `Automatic node repair` is enabled for Kubernetes Clusters.
+- **GKENodePoolAutoUpgradeEnabled:** Ensure `Automatic node upgrade` is enabled for Kubernetes Clusters.
+- **GKEPodSecurityPolicyEnabled:** Ensure PodSecurityPolicy controller is enabled on the Kubernetes Engine Clusters.
+- **GKEPrivateClusterConfig:** Ensure Kubernetes Cluster is created with Private cluster enabled.
+- **GKEPublicControlPlane:** Ensure GKE Control Plane is not public.
+- **GKEUseCosImage:** Ensure Container-Optimized OS \(cos\) is used for Kubernetes Engine Clusters Node image.
+- **GoogleBigQueryDatasetPublicACL:** Ensure that BigQuery datasets are not anonymously or publicly accessible.
+- **GoogleCloudSqlBackupConfiguration:** Ensure that BigQuery datasets are not anonymously or publicly accessible.
+- **GoogleCloudSqlDatabasePublicallyAccessible:** Ensure that BigQuery datasets are not anonymously or publicly accessible.
+- **GoogleCloudSqlDatabaseRequireSsl:** Ensure all Cloud SQL database instance requires all incoming connections to use SSL.
+- **GoogleComputeBootDiskEncryption:** Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys \(CSEK\).
+- **GoogleComputeDefaultServiceAccount:** Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys \(CSEK\).
+- **GoogleComputeDiskEncryption:** Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys \(CSEK\).
+- **GoogleComputeFirewallUnrestrictedIngress22:** Ensure Google compute firewall ingress does not allow unrestricted SSH access.
+- **GoogleComputeFirewallUnrestrictedIngress3389:** Ensure Google compute firewall ingress does not allow unrestricted rdp access.
+- **GoogleComputeInstanceOSLogin:** Ensure that no instance in the project overrides the project setting for enabling OSLogin\(OSLogin needs to be enabled in prject metadata for all instances\).
+- **GoogleComputeIPForward:** Ensure that IP forwarding is not enabled on Instances.
+- **GoogleComputeSerialPorts:** Ensure that IP forwarding is not enabled on Instances.
+- **GoogleComputeShieldedVM:** Ensure Compute instances are launched with Shielded VM enabled.
+- **GoogleComupteBlockProjectSSH:** Ensure `Block Project-wide SSH keys` is enabled for VM instances.
+- **GoogleStorageBucketEncryption:** Ensure `Block Project-wide SSH keys` is enabled for VM instances.
+- **GoogleStorageBucketNotPublic:** Ensure `Block Project-wide SSH keys` is enabled for VM instances.
+- **GoogleStorageBucketUniformAccess:** Ensure `Block Project-wide SSH keys` is enabled for VM instances.
+- **GoogleSubnetworkLoggingEnabled:** Ensure that VPC Flow Logs is enabled for every subnet in a VPC Network.
+- **HostPort:** Do not specify hostPort unless absolutely necessary.
+- **IAMPolicyAttachedToGroupOrRoles:** Ensure IAM policies are attached only to groups or roles \(Reducing access management complexity may in-turn reduce opportunity for a principal to receive or retain excessive privileges inadvertently\).
+- **IAMRoleAllowAssumeFromAccount:** Ensure IAM role allows only specific principals in account to assume it.
+- **ImageDigest:** Image should use digest.
+- **ImagePullPolicyAlways:** Image Pull Policy should be Always.
+- **ImageTagFixed:** Image Tag should be fixed - not latest or blank.
+- **IMDSv1Disabled:** Ensure Instance Metadata Service Version 1 is not enabled.
+- **KeyExpirationDate:** Ensure that the expiration date is set on all keys.
+- **KeyvaultRecoveryEnabled:** Ensure the key vault is recoverable.
+- **KinesisStreamEncryptionType:** Ensure Kinesis Stream is securely encrypted.
+- **KMSRotation:** Ensure rotation for customer-created CMKs is enabled.
+- **KubernetesDashboard:** Ensure the Kubernetes dashboard is not deployed.
+- **LambdaEnvironmentCredentials:** Ensure the Kubernetes dashboard is not deployed.
+- **LambdaXrayEnabled:** X-ray tracing is enabled for Lambda.
+- **LaunchConfigurationEBSEncryption:** Ensure all data stored in the Launch configuration EBS is securely encrypted.
+- **LivenessProbe:** Liveness Probe Should be Configured.
+- **MemoryLimits:** Memory limits should be set.
+- **MemoryRequests:** Memory limits should be set.
+- **MinimizeCapabilities:** CIS Benchmark 5.2.9. Minimize the admission of containers with capabilities assigned.
+- **MonitorLogProfileCategories:** Ensure audit profile captures all the activities.
+- **MonitorLogProfileRetentionDays:** Ensure that Activity Log Retention is set 365 days or greater.
+- **MQBrokerLogging:** Ensure MQ Broker logging is enabled.
+- **MySQLServerSSLEnforcementEnabled:** Ensure `Enforce SSL connection` is set to `ENABLED` for MySQL Database Server.
+- **NeptuneClusterStorageEncrypted:** Ensure Neptune storage is securely encrypted.
+- **NetworkWatcherFlowLogPeriod:** Ensure that Network Security Group Flow Log retention period is `greater than 90 days`.
+- **NSGRuleRDPAccessRestricted:** Ensure that RDP access is restricted from the internet.
+- **NSGRuleSSHAccessRestricted:** Ensure that SSH access is restricted from the internet.
+- **PodSecurityContext:** CIS Benchmark 5.7.3. Apply Security Context to Your Pods and Containers.
+- **PostgreSQLServerConnectionThrottlingEnabled:** Ensure server parameter `connection_throttling` is set to `ON` for PostgreSQL Database Server.
+- **PostgreSQLServerLogCheckpointsEnabled:** Ensure server parameter `log_checkpoints` is set to `ON` for PostgreSQL Database Server.
+- **PostgreSQLServerSSLEnforcementEnabled:** Ensure `Enforce SSL connection` is set to `ENABLED` for PostgreSQL Database Server.
+- **PrivateRepo:** Ensure Repository is Private.
+- **PrivilegedContainers:** CIS Benchmark 5.2.1. Minimize the admission of privileged containers.
+- **RDSEncryption:** Ensure all data stored in the RDS is securely encrypted at rest.
+- **RDSPubliclyAccessible:** Ensure all data stored in the RDS bucket is not public accessible.
+- **ReadinessProbe:** Readiness Probe Should be Configured.
+- **ReadOnlyFilesystem:** Use read-only filesystem for containers where possible.
+- **RedshiftClusterEncryption:** Ensure all data stored in the Redshift cluster is securely encrypted at rest.
+- **RootContainers:** CIS Benchmark 5.2.6. Minimize the admission of root containers.
+- **RootContainersHighUID:** Containers should run as a high UID to avoid host conflict.
+- **S3AccessLogs:** Ensure the S3 bucket has access logging enabled.
+- **S3AllowsAnyPrincipal:** Ensure S3 bucket does not allow an action with any Principal.
+- **S3BlockPublicACLs:** Ensure S3 bucket has block public ACLS enabled.
+- **S3BlockPublicPolicy:** Ensure S3 bucket has block public policy enabled.
+- **S3Encryption:** Ensure all data stored in the S3 bucket is securely encrypted at rest.
+- **S3IgnorePublicACLs:** Ensure S3 bucket has ignore public ACLs enabled.
+- **S3MFADelete:** Ensure S3 bucket has MFA delete enabled.
+- **S3PublicACLRead:** S3 bucket has an ACL defined which allows public READ access.
+- **S3RestrictPublicBuckets:** Ensure S3 bucket has `restrict_public_bucket` enabled.
+- **S3Versioning:** Ensure S3 bucket has `restrict_public_bucket` enabled.
+- **Seccomp:** CIS Benchmark 5.7.2. Ensure that the seccomp profile is set to docker/default in your pod definitions.
+- **SecretExpirationDate:** Ensure that the expiration date is set on all secrets.
+- **Secrets:** CIS Benchmark 5.4.1. Kubernetes supports mounting secrets as data volumes or as environment variables. Minimize the use of environment variable secrets.
+- **SecurityCenterContactEmailAlert:** Ensure that `Send email notification for high severity alerts` is set to `On`.
+- **SecurityCenterContactEmailAlertAdmins:** Ensure that `Send email notification for high severity alerts` is set to `On`.
+- **SecurityCenterContactPhone:** Ensure that security contact `Phone number` is set.
+- **SecurityCenterStandardPricing:** Ensure that standard pricing tier is selected.
+- **SecurityGroupRuleDescription:** Ensure every security groups rule has a description.
+- **SecurityGroupUnrestrictedIngress22:** Ensure no security groups allow ingress from 0.0.0.0:0 to port 22.
+- **SecurityGroupUnrestrictedIngress3389:** Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389.
+- **ServiceAccountTokens:** CIS Benchmark 5.1.6. Ensure that Service Account Tokens are only mounted where necessary.
+- **SharedHostNetworkNamespace:** CIS Benchmark 5.2.4. Minimize the admission of containers wishing to share the host network namespace.
+- **ShareHostIPC:** CIS Benchmark 5.2.3. Minimize the admission of containers wishing to share the host IPC namespace.
+- **ShareHostPID:** CIS Benchmark 5.2.2. Minimize the admission of containers wishing to share the host process ID namespace.
+- **SNSTopicEncryption:** Ensure all data stored in the SNS topic is encrypted.
+- **SQLServerAuditingEnabled:** Ensure that `Auditing` is set to `On` for SQL servers.
+- **SQLServerAuditingRetention90Days:** Ensure that `Auditing` Retention is `greater than 90 days` for SQL servers.
+- **SQLServerEmailAlertsEnabled:** Ensure that `Send Alerts To` is enabled for MSSQL servers.
+- **SQLServerEmailAlertsToAdminsEnabled:** Ensure that `Email service and co-administrators` is `Enabled` for MSSQL servers.
+- **SQLServerThreatDetectionTypes:** Ensure that `Threat Detection types` is set to `All`.
+- **SQSQueueEncryption:** Ensure that `Threat Detection types` is set to `All`.
+- **StarActionPolicyDocument:** Ensure that `Threat Detection types` is set to `All`.
+- **StorageAccountAzureServicesAccessEnabled:** Ensure `Trusted Microsoft Services` is enabled for Storage Account access.
+- **StorageAccountDefaultNetworkAccessDeny:** Ensure default network access rule for Storage Accounts is set to deny.
+- **StorageAccountLoggingQueueServiceEnabled:** Ensure Storage logging is enabled for Queue service for read, write and delete requests.
+- **StorageAccountMinimumTlsVersion:** Ensure Storage Account is using the latest version of TLS encryption.
+- **StorageAccountsTransportEncryption:** Ensure that `Secure transfer required` is set to `Enabled`.
+- **WAFEnabled:** CloudFront Distribution should have WAF enabled.
+- **XSS:** The software does not neutralize or incorrectly neutralizes user-controllable input before it is placed in output that is used as a web page that is served to other users.
+
+| [Previous Advisories](../../../sast-and-sca/prezero/product-information/advisories.md) | [Next Help desk migration](../../../sast-and-sca/prezero/product-information/help-desk-migration.md) |
+
+Last updated 1 month ago
+
+Was this helpful?
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+The following is an approximate list of vulnerability, insight, and secret types and the CWE and OWASP categories that Qwiet AI by Harness is capable of finding. We also list the finding types available for those submitting JavaScript applications or Terraform projects to Qwiet AI by Harness.
+
+This list is subject to change as our security team identifies additional finding types.
+> Please note that the bug class/category names that Qwiet AI by Harness uses may vary for open-source vulnerabilities. Qwiet does not control the categorization of vulnerabilities in the global CVE system.

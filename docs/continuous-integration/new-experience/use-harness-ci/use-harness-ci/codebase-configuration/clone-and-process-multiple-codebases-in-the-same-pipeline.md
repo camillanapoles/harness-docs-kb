@@ -1,0 +1,211 @@
+---
+title: "clone-and-process-multiple-codebases-in-the-same-pipeline"
+path: /continuous-integration/new-experience/use-harness-ci/use-harness-ci/codebase-configuration/clone-and-process-multiple-codebases-in-the-same-pipeline.md
+depth: 5
+in_degree: 11
+out_degree: 9
+images_b64: 0
+---
+### Add a Git Clone stepDirect link to heading(add-a-git-clone-step)
+
+Assume the is a repo that contains app code files, and the Dockerfile necessary to build the app image is in a different repo. You can use [Git Clone](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/codebase-configuration/git-clone-step.md) step to clone the second repo into the workspace, or fetch specific files/directories. Then, you can use a [Build and Push](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push.md) step to build and push an image using files from both repos.
+
+Add a **Git Clone** step to clone a second repo into the pipeline's workspace.
+
+```
+  - step:
+    type: GitClone
+    name: clone second repo
+    identifier: clone_second_repo
+    spec:
+     connectorRef: account.git
+     repoName: myOrg/mySecondRepo
+     build:
+      type: branch
+      spec:
+       branch: main
+```
+For details, visit the [git clone step](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/codebase-configuration/git-clone-step.md) page.
+
+### Add a Run stepDirect link to heading(add-a-run-step)
+
+You can use `git` commands in [Run steps](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/run-step-settings.md) to clone multiple repos into a stage. You can also provide arguments to clone subdirectories, clone recursively, and so on.
+
+For example, this step clones a GitHub repository.
+
+```perl
+       - step:
+         type: Run
+         identifier: clone
+         name: clone
+         spec:
+          shell: Sh
+          command: |-
+           git clone https://GH_PERSONAL_ACCESS_TOKEN@github.com/ACCOUNT_NAME/REPO_NAME.git
+```
+To use this command, you would replace:
+- `ACCOUNT_NAME` with your GitHub account name.
+- `REPO_NAME` with the name of the GitHub repo to clone.
+- `PERSONAL_ACCESS_TOKEN` with a [GitHub personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) that has pull permissions to the target repository. Additional permissions may be necessary depending on the Action's purpose. Store the token as a [Harness secret](../../../../../harness-platform/new-experience/harness-platform-resources/secrets.md) and use a variable expression, such as `<+secrets.getValue("YOUR_TOKEN_SECRET")>`, to call it.
+
+For details about the **Run** step settings, check out the **Run scripts** tab under the [Run step settings](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/run-step-settings.md) page.
+
+When cloning additional codebases that use the same credentials as your default codebase, you can [use your default codebase connector's credentials in your Run step](../../../../../continuous-integration/new-experience/troubleshooting-and-resources/ci-articles-and-faqs/articles/use-git-credentials-from-codebase-connector-in-ci-pipelines-run-step.md).
+
+### Build an artifact from both code reposDirect link to heading(build-an-artifact-from-both-code-repos)
+
+Now that the files from both repos will be cloned into a common workspace, you can add a step to build an image using code from both repos, such as a [Build and Push to Docker step](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-docker-registry.md).
+
+Pay attention to settings like the that assume files are located at the codebase's root directory if not otherwise specified. This is because the pipeline's default codebase files are cloned in the root folder \(`/harness`\), while other codebase files are cloned into subfolders.
+
+Depending on the default codebase, you might need to specify a non-root path for build files. You can also use commands, such as `cp`, in [Run steps](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/run-step-settings.md) to move cloned files around the workspace before building the image.
+
+### YAML examplesDirect link to heading(yaml-examples)
+
+The following YAML example describes a pipeline that clones two code repos, one as the default codebase \(`cloneCodebase: true`\) and the second in the `GitClone` step.
+
+This example clones app code as the and then uses a **Run** step to clone a separate repo that has the Dockerfile necessary to build the app.
+
+Due to the build infrastructure and the `image` used for the **Run** step, it is necessary to install Git before cloning the additional repo. The **Run** step uses the following commands to install Git, verify that it's working, and then clone the repo that has the Dockerfile needed to build the app.
+
+This example also uses , such as `$GITHUB_USERNAME` to reference account and repo names. These variables are accessible across all steps in the stage.
+
+### Use a Plugin stepDirect link to heading(use-a-plugin-step)
+
+As an alternative to the **Git Clone** and **Run** steps, you can clone a codebase by running the [Git Drone plugin](https://plugins.drone.io/plugins/git) in a [Plugin step](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/use-drone-plugins/run-a-drone-plugin-in-ci.md).
+
+| [Previous Git Clone Step in CI](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/codebase-configuration/git-clone-step.md) | [Next Clone a subdirectory](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/codebase-configuration/clone-subdirectory.md) |
+
+Last updated 1 month ago
+
+Was this helpful?
+```
+pipeline:
+ name: Clone two repos
+ identifier: Clone_two_repos
+ projectIdentifier: my_project
+ orgIdentifier: default
+ tags: {}
+ properties:
+  ci:
+   codebase:
+    connectorRef: account.git1
+    repoName: my-code-repo
+    build: <+input>
+ stages:
+  - stage:
+    name: build from two repos
+    identifier: build_from_two_repos
+    description: ""
+    type: CI
+    spec:
+     cloneCodebase: true
+     platform:
+      os: Linux
+      arch: Amd64
+     runtime:
+      type: Cloud
+      spec: {}
+     execution:
+      steps:
+       - step:
+         type: GitClone
+         name: clone second repo
+         identifier: clone_second_repo
+         spec:
+          connectorRef: account.git2
+          build:
+           type: branch
+           spec:
+            branch: main
+       - step:
+         type: BuildAndPushDockerRegistry
+         name: BuildAndPushDockerRegistry_1
+         identifier: BuildAndPushDockerRegistry_1
+         spec:
+          connectorRef: mydockerhubconnector
+          repo: username/imagerepo
+          tags:
+           - <+pipeline.executionId>
+          dockerfile: /path/to/dockerfile
+```
+```php
+apk add git
+git --version
+git clone https://github.com/$GITHUB_USERNAME/$DOCKERFILE_REPO_NAME
+```
+```php
+  stages:
+    - stage:
+       name: Build Test and Push
+       identifier: Build_Test_and_Push
+       type: CI
+       spec:
+         cloneCodebase: true
+         infrastructure:
+           type: KubernetesDirect
+           spec:
+             connectorRef: YOUR_KUBERNETES_CLUSTER_CONNECTOR_ID
+             namespace: YOUR_NAMESPACE
+             automountServiceAccountToken: true
+         execution:
+           steps:
+             - step:
+                type: Run
+                name: git-clone-and-copy-dockerfile
+                identifier: git-clone-and-copy-dockerfile
+                spec:
+                  connectorRef: YOUR_IMAGE_REGISTRY_CONNECTOR
+                  image: alpine:latest
+                  shell: Sh
+                  command: |+
+                    # This stage clones the default codebase, which copies all app files and folders to the stage workspace.
+                    # To build the image, the pipeline needs to clone the repo with the Dockerfile
+                    # And then copy the Dockerfile to the current folder.
+
+                    apk add git
+                    git --version
+                    git clone https://github.com/$GITHUB_USERNAME/$DOCKERFILE_REPO
+
+                    # We now have Docker repo at the current folder:
+
+                    find .
+
+                    # Copy Dockerfile to current folder, where the Docker Build step can find it:
+
+                    cp $DOCKER_REPO/$APP_REPO/Dockerfile .
+                  privileged: true
+             - step:
+                type: BuildAndPushDockerRegistry
+                name: build-my-backend-service
+                identifier: buildmybackendservice
+                spec:
+                  connectorRef: YOUR_DOCKER_CONNECTOR_ID
+                  repo: <+input>
+                  tags:
+                    - <+pipeline.sequenceId>
+                    - latest
+                  optimize: true
+       variables:
+         - name: GITHUB_USERNAME
+          type: Secret
+          value: myGitHubAccount
+         - name: APP_REPO
+          type: String
+          value: myCodeRepo
+         - name: DOCKERFILE_REPO
+          type: String
+          value: myGitHubRepo
+       failureStrategies: []
+```
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+In addition to the pipeline's default [codebase](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/codebase-configuration/create-and-configure-a-codebase.md), you can use **Git Clone** step to clone additional code repos into the pipeline's workspace.
+
+For example, you can use this to:
+- Build multiple artifacts in the same pipeline. Suppose you use Packer and Ansible to build artifacts automatically, and you have separate repositories for Packer, Ansible, and code. You can clone all three repositories into the pipeline's workspace.
+- Pull code from separate code and build repositories. For instance, if your code files are in a repository managed by the Engineering team and your Dockerfiles are in a different repository managed by the Security team, you can clone both repositories into the pipeline's workspace.
+- Clone codebases without using the built-in clone codebase function.

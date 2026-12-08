@@ -1,0 +1,155 @@
+---
+title: "k8s-diff"
+path: /continuous-delivery/new-experience/use-deployments/kubernetes-deployments/k8s-apply/k8s-diff.md
+depth: 5
+in_degree: 5
+out_degree: 7
+images_b64: 0
+---
+### Before you beginDirect link to heading(before-you-begin)
+
+Before you configure the step, make sure you have the following in place:
+- **A Kubernetes service:** Go to [Kubernetes services](../../../../../continuous-delivery/new-experience/use-deployments/kubernetes-deployments/kubernetes-services.md) to set up service manifests and artifact source.
+- **A Kubernetes infrastructure:** Go to [Kubernetes infrastructure](../../../../../continuous-delivery/new-experience/use-deployments/kubernetes-deployments/kubernetes-infrastructure.md) to connect a cluster and namespace.
+- **A Harness delegate in target cluster:** The delegate runs deployment steps in the cluster.
+- **Runtime configuration:** Every Kubernetes stage requires a `runtime` block specifying connector and namespace. Go to to understand required fields.
+* * *
+
+### Add the Kubernetes Diff stepDirect link to heading(add-the-kubernetes-diff-step)
+
+To add the step:
+1. In your pipeline, go to the Kubernetes stage.
+2. Select **\+ Add Step** in the execution section.
+3. Search for **Kubernetes Diff** and select it.
+4. Configure the step parameters described below.
+5. Select **Apply Changes**.
+* * *
+
+### Configure the stepDirect link to heading(configure-the-step)
+
+The following parameters are available on the Kubernetes Diff step.
+
+Parameter
+
+Description
+
+Required
+
+**Name**
+
+Display name for the step in the pipeline.
+
+**Manifest Path**
+
+One or more relative paths to the manifest files to diff, derived from the service configuration.
+
+Optional
+
+**Kubeconfig Path**
+
+Path to the kubeconfig file, derived from the infrastructure configuration. Default: `${{infra.kube_config_path}}`.
+
+**Namespace**
+
+Target namespace on the cluster. Default: `default`.
+
+**Release Name**
+
+Name for this release. Default: `${{infra.releaseName}}`.
+
+**Command Flags**
+
+Additional flags passed to the `kubectl diff` command.
+
+**Timeout**
+
+Maximum time the step can run before it is marked as failed. Default: `5m`.
+
+**Log Level**
+
+Verbosity of step logs. Default: `info`.
+
+**OpenShift Mode**
+
+When enabled, Harness uses the `oc` client instead of `kubectl`. Default: `false`.
+
+The Kubernetes Diff step does not require a file path. It automatically uses the manifests configured in your service definition.
+* * *
+
+#### Add command flagsDirect link to heading(add-command-flags)
+
+To add a command flag:
+1. In the step configuration, select **\+ Add** next to **Command Flags**.
+2. Enter the flag value.
+
+Common flags include `--server-side` to run the diff using server-side apply semantics.
+* * *
+
+### Read the step outputDirect link to heading(read-the-step-output)
+
+The step output shows the parameters used and the full diff output from `kubectl diff`, with added lines prefixed by `+` and removed lines prefixed by `-`.
+
+The step also exposes two output variables you can reference in downstream steps.
+
+Output variable
+
+`manifestDiff`
+
+The full diff output as a string. Reference it in downstream steps with `<+steps.[Step_Id].output.outputVariables.manifestDiff>`.
+
+`exitValue`
+
+The exit code from `kubectl diff`. `0` means no differences. `1` means differences exist. Greater than `1` indicates an error.
+
+Use `exitValue` in a conditional execution expression on a downstream step to branch your pipeline based on whether differences exist.
+
+**SECRET VALUES IN DIFF OUTPUT**
+
+Harness actively sanitizes `Secret` resource values from the diff output. Both `data:` and `stringData:` field values are replaced before logging, including values embedded in `last-applied-configuration` annotations.
+* * *
+
+### OpenShift supportDirect link to heading(openshift-support)
+
+When **OpenShift Mode** is enabled, Harness uses the `oc` client instead of `kubectl`. You can also leave this as `false` and Harness auto-detects OpenShift resources and switches clients automatically.
+
+The Diff step is available only for Kubernetes stages. It is not available for Native Helm deployment stages. If your service uses Helm charts with the Kubernetes deployment type, the Diff step renders the Helm chart first and then diffs the rendered manifests.
+* * *
+
+### Advanced settingsDirect link to heading(advanced-settings)
+
+The following advanced settings are available on the Kubernetes Diff step.
+- **Timeout duration**: Maximum time the step is allowed to run before being terminated.
+- **On failure**: Define what happens if the step fails, such as retry, mark as success, or abort.
+- **Strategy**: Configure a looping strategy to run this step over a list of values.
+- **Conditional execution**: Run this step only when a specified condition is true.
+* * *
+
+### Next stepsDirect link to heading(next-steps)
+- Go to [Kubernetes Apply](../../../../../continuous-delivery/new-experience/use-deployments/kubernetes-deployments/k8s-apply.md) to apply the manifests after reviewing the diff.
+- Go to [Kubernetes Dry Run](../../../../../continuous-delivery/new-experience/use-deployments/kubernetes-deployments/k8s-apply/k8s-dry-run.md) to validate manifests without comparing cluster state.
+- Go to [Failure strategies](../../../../../continuous-delivery.md) to configure what happens when the diff step fails.
+
+| [Previous Kubernetes Rolling Rollback](../../../../../continuous-delivery/new-experience/use-deployments/kubernetes-deployments/k8s-apply/k8s-rolling-rollback.md) | [Next Kubernetes Traffic Shift step](../../../../../continuous-delivery/new-experience/use-deployments/kubernetes-deployments/k8s-apply/k8s-traffic-shift.md) |
+
+Last updated 2 months ago
+
+Was this helpful?
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+The Kubernetes Diff step runs `kubectl diff` against your compiled manifests to show what would change if you applied them. Use this step anywhere in a Kubernetes stage to preview changes before they are applied.
+
+Unlike the Kubernetes Dry Run step, which calls `kubectl apply --dry-run`, the Diff step calls `kubectl diff` and surfaces the delta between the current cluster state and the desired manifest state.
+
+**Step Template ID:** `k8sDiffStep`
+
+**Step YAML**
+
+```
+- name: Kubernetes Diff
+ id: k8sDiffStep
+ deploy:
+  uses: k8sDiffStep
+```

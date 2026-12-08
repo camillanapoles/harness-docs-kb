@@ -1,0 +1,8 @@
+---
+title: "cursor-plugin"
+path: /harness-platform/use-harness-ai/core-capabilities/in-your-ide/cursor-plugin.md
+depth: 4
+in_degree: 1
+out_degree: 0
+images_b64: 0
+---

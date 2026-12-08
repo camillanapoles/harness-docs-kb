@@ -1,0 +1,49 @@
+---
+title: "using-images-from-multiple-acr"
+path: /continuous-integration/new-experience/troubleshooting-and-resources/ci-articles-and-faqs/articles/using-images-from-multiple-acr.md
+depth: 5
+in_degree: 3
+out_degree: 9
+images_b64: 0
+---
+### ProblemDirect link to heading(problem)
+
+Harness supports [pushing and pulling images from ACR](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-acr.md). If you have multiple ACRs, you might need to pull images from different ACRs in the same pipeline.
+
+### SolutionDirect link to heading(solution)
+
+If you have multiple ACRs, the solution depends on the images you are pulling.
+
+#### Pull Harness-required images from a private registryDirect link to heading(pull-harness-required-images-from-a-private-registry)
+
+When you run a Harness CI pipeline, Harness pulls [required CI images](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/set-up-build-infrastructure/harness-ci.md) from the public registry where they are stored. If desired, you can [pull Harness images from a private registry](../../../../../harness-platform/new-experience/harness-platform-resources/connectors/artifact-repositories/add-docker-connector.md). This involves replicating the images into your own private registry, and then modifying the built-in Harness Docker connector \(ID: `harnessImage`\) to pull from your private registry.
+
+#### Pull your own images from multiple ACRsDirect link to heading(pull-your-own-images-from-multiple-acrs)
+
+To pull your own images from multiple ACRs, you can create one or more [Microsoft Azure connectors](../../../../../harness-platform/new-experience/harness-platform-resources/connectors/cloud-providers/add-a-microsoft-azure-connector.md) or [Docker connectors](../../../../../harness-platform/new-experience/harness-platform-resources/connectors/artifact-repositories/add-docker-connector.md) for your ACRs.
+
+If your ACRs are under the same app registration or Azure subscription, then you can use one connector. If you need to pull images from ACRs in multiple app registrations or subscriptions, you need to create a separate connector for each app/subscription. For more information, go to .
+
+To pull images, use your connectors in **Run** steps or other steps where you need to pull images. If you created multiple connectors, you need to create a separate step for each connector. To optimize your pipeline, you can use [parallelism and looping strategies](../../../../../harness-platform/new-experience/harness-pipelines/overview/execution-controls/strategy.md) to execute multiple steps at once or repeat over the same commands with different connectors. You can also execute matrix steps in parallel for more time savings.
+
+#### Push images to multiple ACRsDirect link to heading(push-images-to-multiple-acrs)
+
+To push your own images to multiple ACRs, you can create one or more Azure or Docker connectors for your ACRs.
+- **Azure connector:** To use the [Build and Push to ACR step](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-acr.md), you must use a [Microsoft Azure cloud provider connector](../../../../../harness-platform/new-experience/harness-platform-resources/connectors/cloud-providers/add-a-microsoft-azure-connector.md).
+- **Docker connector:** If your ACRs are Docker V2 compliant and you want to use the [Build and Push to Docker step](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-docker-registry.md), you must use a [Docker connector](../../../../../harness-platform/new-experience/harness-platform-resources/connectors/artifact-repositories/add-docker-connector.md) with the **Provider type** as **Other**.
+
+If your ACRs are under the same app registration or Azure subscription, then you can use one connector. If you need to push images to ACRs in multiple app registrations or subscriptions, you need to create a separate connector for each app/subscription. For more information, go to .
+
+| [Previous Use codebase connector's Git credentials in a CI Run step](../../../../../continuous-integration/new-experience/troubleshooting-and-resources/ci-articles-and-faqs/articles/use-git-credentials-from-codebase-connector-in-ci-pipelines-run-step.md) | [Next Continuous Integration \(CI\) FAQs](../../../../../continuous-integration/new-experience/troubleshooting-and-resources/ci-articles-and-faqs/continuous-integration-faqs.md) |
+
+Last updated 5 days ago
+
+Was this helpful?
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+The harness does not have its own built-in container image registry to store and host container images. Instead, Harness relies on external container image registries, such as Docker Hub, Amazon Elastic Container Registry \(ECR\), Google Container Registry \(GCR\), or Azure Container Registry \(ACR\), to pull images during the deployment process.
+
+When deploying applications using Harness, you specify the image repository and tag for each service or microservice you want to deploy. Then Harness pulls the specified images from your container image registry \(e.g., Docker Hub, ECR, GCR, ACR\) and deploys them to your target environment. For more information and a list of supported container registries, go to [Build and push artifacts and images](../../../../../continuous-integration/new-experience/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-upload-an-artifact.md).

@@ -1,0 +1,15 @@
+---
+title: "shared"
+path: /security-testing-orchestration/use-sto/harness-security-scanners/shared.md
+depth: 3
+in_degree: 0
+out_degree: 21
+images_b64: 0
+---
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+| [Additional Config](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/additional-config.md) | [Advanced Settings](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/advanced-settings.md) | [Artifact Source](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/artifact-source.md) | [Custom Scan](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/custom-scan.md) | [Dind Bg Step Setup](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/dind-bg-step-setup.md) | [Dind Bg Step](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/dind-bg-step.md) | [Legacy](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/legacy.md) | [More Information](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/more-information.md) | [Proxy Settings](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/proxy-settings.md) | [Root Access Requirements No Dind](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/root-access-requirements-no-dind.md) | [Root Access Requirements](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/root-access-requirements.md) | [Step Palette](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/step-palette.md) | [Sto Supported Binaries](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/sto-supported-binaries.md) | [Sto Supported Categories](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/sto-supported-categories.md) | [Sto Supported Ingestion Formats](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/sto-supported-ingestion-formats.md) | [Sto Supported Methods](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/sto-supported-methods.md) | [Sto Supported Scanners](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/sto-supported-scanners.md) | [Supported Infrastructures](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/supported-infrastructures.md) | [Use Scanner Provided Severity](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/use-scanner-provided-severity.md) | [Without Dind Supported Scanners](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/without-dind-supported-scanners.md) | [Wiz Policy Failure Results](../../../security-testing-orchestration/use-sto/harness-security-scanners/shared/wiz-policy-failure-results.md) |
+
+Last updated 1 month ago
+
+Was this helpful?

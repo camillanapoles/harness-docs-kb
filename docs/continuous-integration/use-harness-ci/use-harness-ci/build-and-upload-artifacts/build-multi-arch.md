@@ -1,0 +1,210 @@
+---
+title: "build-multi-arch"
+path: /continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-multi-arch.md
+depth: 4
+in_degree: 4
+out_degree: 7
+images_b64: 0
+---
+## What you will learn from this topicDirect link to heading(what-you-will-learn-from-this-topic)
+- How to build multi-architecture images with Docker layer caching enabled
+- How to build multi-architecture images without Docker layer caching
+
+## Before you beginDirect link to heading(before-you-begin)
+- **Build and Push step**: You need a [Build and Push an image to Docker Registry](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-docker-registry.md) step in your CI pipeline.
+- **Kubernetes infrastructure**: For builds without DLC, you need Kubernetes build infrastructure.
+
+### With DLCDirect link to heading(with-dlc)
+
+**SELF-HOSTED INFRASTRUCTURE**
+
+If you are using self-hosted infrastructure, turn on the feature flag `CI_ENABLE_DLC_SELF_HOSTED`. To enable this flag, contact [Harness Support](mailto:support@harness.io).
+1. Open your [Build and Push an image to Docker Registry](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-docker-registry.md) step.
+2. Select `Enable Docker Layer caching`. Go to [Docker layer caching](../../../../continuous-integration/use-harness-ci/use-harness-ci/caching-ci-data/docker-layer-caching.md) for more information.
+3. Open the **Optional Configuration** dropdown at the bottom of the step.
+4. Add a variable under **Environment Variables**.
+5. Enter `PLUGIN_PLATFORM` for your **Key**.
+6. Enter your architectures as a comma separated list as your **Value**. For example, `linux/amd64,linux/arm64`.
+
+### Without DLCDirect link to heading(without-dlc)
+
+**KUBERNETES INFRASTRUCTURE**
+
+If you are using Kubernetes infrastructure, turn on the feature flag `CI_USE_BUILDX_ON_K8`. To enable this flag, contact [Harness Support](mailto:support@harness.io).
+1. Open your [Build and Push an image to Docker Registry](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-docker-registry.md) step.
+2. Open the **Optional Configuration** dropdown at the bottom of the step.
+3. Add two variables under **Environment Variables**.
+4. Enter `PLUGIN_PLATFORM` for your first **Key**.
+5. Then, enter your architectures as a comma separated list as your **Value**. For example, `linux/amd64,linux/arm64`.
+6. Enter `PLUGIN_BUILDER_DRIVER` for your second variable's **Key**.
+7. Then, enter `docker-container` for your second variable's **Value**.
+
+### Deprecated methodsDirect link to heading(deprecated-methods)
+
+Deprecated method of building multi-arch images on Kubernetes infrastructure
+
+The following method for building multi-arch images is not recommended.
+
+To build multi-architecture images in a CI pipeline, use a separate stage to build and push each architecture.
+
+For example, the following pipeline has two stages. The two stages have similar components, but they differ according to the architecture of the image that the stage builds. Each stage has:
+- A variation of a [Kubernetes cluster build infrastructure](../../../../continuous-integration/use-harness-ci/use-harness-ci/set-up-build-infrastructure/k8s-build-infrastructure.md). Notice that each stage uses a different Kubernetes cluster connector \(`infrastructure.spec.connectorRef`\) and other settings due to the different architecture requirements.
+- A [Run step](../../../../continuous-integration/use-harness-ci/use-harness-ci/run-step-settings.md) that prepares the Dockerfile.
+- A [Build and Push step](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-upload-an-artifact.md) that builds and uploads the image. If the images are uploaded to the same repository, use `tags` to differentiate them, such as `1.0-linux-amd64` and `1.0-linux-arm64`.
+
+## TroubleshootingDirect link to heading(troubleshooting)
+
+Multi-architecture builds are not supported on self-hosted infrastructure
+
+Turn on the feature flag `CI_ENABLE_DLC_SELF_HOSTED`. Contact [Harness Support](mailto:support@harness.io) to enable this flag.
+
+## Next stepsDirect link to heading(next-steps)
+- Go to [Build and push to Docker Registry](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-docker-registry.md) to configure the base build step.
+- Go to [Docker layer caching](../../../../continuous-integration/use-harness-ci/use-harness-ci/caching-ci-data/docker-layer-caching.md) to learn about DLC options.
+- Go to [Build and upload an artifact](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-upload-an-artifact.md) to explore all artifact upload options.
+
+| [Previous Build and Push to JFrog Docker registries](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-and-push/build-and-push-to-docker-jfrog.md) | [Next Build-only and Push-only Options for Docker Images](../../../../continuous-integration/use-harness-ci/use-harness-ci/build-and-upload-artifacts/build-without-push.md) |
+
+Last updated 1 month ago
+
+Was this helpful?
+```php
+pipeline:
+ allowStageExecutions: true
+ projectIdentifier: default
+ orgIdentifier: default
+ identifier: CI_MultiArch
+ name: CI_MultiArch
+ tags:
+  CI: ""
+ properties:
+  ci:
+   codebase:
+    connectorRef: YOUR_CODEBASE_CONNECTOR_ID
+    repoName: YOUR_REPO_NAME
+    build: <+input>
+ stages:
+  - stage:
+    name: K8
+    identifier: upload
+    type: CI
+    spec:
+     cloneCodebase: true
+     infrastructure:
+      type: KubernetesDirect
+      spec:
+       connectorRef: k8Linux
+       namespace: <+input>
+       runAsUser: ""
+       automountServiceAccountToken: true
+       nodeSelector: {}
+       containerSecurityContext:
+        runAsUser: ""
+       os: Linux
+     execution:
+      steps:
+       - step:
+         type: Run
+         name: CreateDockerFile
+         identifier: CreateDockerFile
+         spec:
+          connectorRef: YOUR_IMAGE_REGISTRY_CONNECTOR
+          image: alpine:latest
+          command: |-
+           touch harnessDockerfileui
+           cat > harnessDockerfileui <<- EOM
+           FROM alpine:latest AS dev-env
+           ARG foo
+           RUN echo "$foo bar"
+           ENTRYPOINT ["pwd"]
+
+           FROM alpine:latest AS release-env
+           ARG hello
+           RUN echo "$hello world"
+           ENTRYPOINT ["ls"]
+           EOM
+           cat harnessDockerfileui
+          resources:
+           limits:
+            memory: 100M
+       - step:
+         type: BuildAndPushDockerRegistry
+         name: DockerPushStep
+         identifier: DockerPushStep
+         spec:
+          connectorRef: YOUR_DOCKER_CONNECTOR_ID
+          repo: my-repo/ci-demo
+          tags:
+           - "1.0-linux-amd64"
+          dockerfile: harnessDockerfileui
+          target: dev-env
+          resources:
+           limits:
+            memory: 100M
+  - stage:
+    name: K8s Linux arm
+    identifier: CI_Golden_ARM
+    type: CI
+    spec:
+     cloneCodebase: true
+     infrastructure:
+      type: KubernetesDirect
+      spec:
+       connectorRef: k8sarm
+       namespace: ci-gold-arm-delegate
+       automountServiceAccountToken: true
+       tolerations:
+        - effect: NoSchedule
+         key: kubernetes.io/arch
+         operator: Equal
+         value: arm64
+       nodeSelector:
+        kubernetes.io/arch: arm64
+       os: Linux
+     execution:
+      steps:
+       - step:
+         type: Run
+         name: CreateDockerFile
+         identifier: CreateDockerFile
+         spec:
+          connectorRef: YOUR_IMAGE_REGISTRY_CONNECTOR
+          image: alpine:latest
+          command: |-
+           touch harnessDockerfileui
+           cat > harnessDockerfileui <<- EOM
+           FROM alpine:latest AS dev-env
+           ARG foo
+           RUN echo "$foo bar"
+           ENTRYPOINT ["pwd"]
+
+           FROM alpine:latest AS release-env
+           ARG hello
+           RUN echo "$hello world"
+           ENTRYPOINT ["ls"]
+           EOM
+           cat harnessDockerfileui
+          resources:
+           limits:
+            memory: 100M
+       - step:
+         type: BuildAndPushDockerRegistry
+         name: DockerPushStep
+         identifier: DockerPushStep
+         spec:
+          connectorRef: YOUR_DOCKER_CONNECTOR_ID
+          repo: my-repo/ci-demo
+          tags:
+           - "1.0-linux-arm64"
+          dockerfile: harnessDockerfileui
+          target: dev-env
+          resources:
+           limits:
+            memory: 100M
+```
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+This document covers methods for building multi architecture images in Harness with or without [Docker layer caching \(DLC\)](../../../../continuous-integration/use-harness-ci/use-harness-ci/caching-ci-data/docker-layer-caching.md).

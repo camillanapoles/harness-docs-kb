@@ -1,0 +1,121 @@
+---
+title: "enterprise-server"
+path: /engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/github/enterprise-server.md
+depth: 5
+in_degree: 6
+out_degree: 10
+images_b64: 0
+---
+#### Authenticate with GitHubDirect link to heading(authenticate-with-github)
+
+To create a GitHub personal access token to configure the SEI GitHub integration.
+1. Log in to your GitHub account and create a Personal Access Token. For instructions, go to the GitHub documentation on [Managing your personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+2. Select the following permissions for your personal access token:
+  - All `repo` scopes, including the parent `repo` scope. The top-level `repo` scope is required for SEI to have the required visibility into your repos.
+  - The `read:org` scope under `admin:org`.
+3. Copy the token somewhere that you can retrieve it when you configure the integration.
+4. If your GitHub organization uses SAML SSO, enable SSO for your personal access token. For instructions, go to the GitHub documentation on [Authorizing a personal access token for use with SAML SSO](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on).
+
+If you have enabled an allow list in your GitHub account, certain Harness IP addresses must be added to it in order to allow communication between the Harness Platform and GitHub. If the necessary IPs are not whitelisted, the integration may fail to authenticate or sync data properly.
+
+To ensure your integration can work correctly, refer to the list of [Harness Platform IPs](../../../../../harness-platform/use-harness-platform/references/allowlist-harness-domains-and-ips.md) that may need to be whitelisted in your firewall.
+
+#### Add the GitHub integrationDirect link to heading(add-the-github-integration)
+
+To set up the integration for the GitHub Enterprise:
+1. Select **Integrations** under **Data Settings**.
+2. Select **Available Integrations**, locate the **GitHub integration**, and select **Install**.
+3. Select **GitHub Enterprise** as the integration type.
+4. Choose the **Connect via Cloud** option.
+5. Define the integration settings:
+  - **Integration Name:** Name for your integration.
+  - **Description \(optional\):** Add a description for the integration.
+  - **Tags \(optional\):** Add tags for the integration if required.
+6. Configure the integration settings and authentication:
+  - Add the **PAT Key** that you previously generated for your GitHub account. Note that you can add multiple PATs for the same integration.
+  - Enter the URL of your GitHub Enterprise On-prem instance, for example, `<https://GITHUB.ORGANIZATION-DOMAIN>`. Ensure it is a valid URL.
+7. If applicable, configure the **Additional Options**.
+  - Specify the repositories for which you want to ingest the data on SEI. Use the format username/repository-name. Leave this field blank to ingest all the repositories.
+  - Specifically, **s**elect the fields that you want to include in the data ingestion.
+   - **Fetch PRs**: Allow SEI to ingest PR data from GitHub.
+   - **Fetch Issues**: Allow SEI to ingest data from GitHub Issues.
+   - **Fetch Projects**: Allow SEI to ingest data from GitHub Projects.
+   - **Fetch Commits**: Allow SEI to ingest commit metadata from GitHub.
+   - **Fetch Commit Files**: Allow SEI to ingest data within commits from GitHub.
+8. Once you have configured the integration, click **Download YAML File** to download the satellite.yml file.
+
+You can use the **Ingestion Satellite** to integrate with On-Prem GitHub Enterprise instances. The configuration process for the integration is similar to setting up the integration in the cloud but instead uses the satellite to communicate with the GitHub server.
+1. Select **Integrations** under **Data Settings**.
+2. Select **Available Integrations**, locate the **GitHub integration**, and select **Install**.
+3. Select **GitHub Enterprise** as the integration type.
+4. Define the integration settings:
+  - **Integration Name:** Name for your integration.
+  - **Description \(optional\):** Add a description for the integration.
+  - **Tags \(optional\):** Add tags for the integration if required.
+5. Configure the integration settings and authentication:
+  - Add the **PAT Key** that you previously generated for your GitHub account. Note that you can add multiple PATs for the same integration.
+  - Enter the URL of your GitHub Enterprise On-prem instance, for example, `<https://GITHUB.ORGANIZATION-DOMAIN>`. Ensure it is a valid URL.
+6. If applicable, configure the **Additional Options**.
+  - Specify the repositories for which you want to ingest the data on SEI. Use the format username/repository-name. Leave this field blank to ingest all the repositories.
+  - Specifically, **s**elect the fields that you want to include in the data ingestion.
+   - **Fetch PRs**: Allow SEI to ingest PR data from GitHub.
+   - **Fetch Issues**: Allow SEI to ingest data from GitHub Issues.
+   - **Fetch Projects**: Allow SEI to ingest data from GitHub Projects.
+   - **Fetch Commits**: Allow SEI to ingest commit metadata from GitHub.
+   - **Fetch Commit Files**: Allow SEI to ingest data within commits from GitHub.
+7. Once you have configured the integration, click **Download YAML File** to download the satellite.yml file.
+
+Once you have downloaded the `satellite.yml` file update it following the instructions [here](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/sei-ingestion-satellite/run-the-satellite-container.md).
+
+If you encounter any issues during the integration process, go to the Satellite integration [Troubleshooting and FAQs](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/sei-ingestion-satellite/satellite-troubleshooting-and-faqs.md).
+
+After adding an integration, it may take up to 24 hours for the data to be fully reflected on SEI. This means that any widgets you configure on the Insights page using this integration may not display data until the synchronization is completed.
+
+Here is a sample `satellite.yml` file:
+
+#### See alsoDirect link to heading(see-also)
+- [Connect with Github Cloud](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/github/sei-github-integration.md)
+- [Reauthenticate](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/reauthenticate-integration.md)
+- [Ingested data](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/jira/sei-jira-datasheet.md)
+- [Recommendations](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/github/sei-github-recommendations.md)
+
+| [Previous Metadata](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/github/sei-github-datasheet.md) | [Next GitHub Cloud](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/github/index.md) |
+
+Last updated 6 days ago
+
+Was this helpful?
+```
+satellite:
+ tenant: <ACCOUNT_NAME>
+ api_key: <SEI_API_KEY>
+ url: 'https://app.harness.io/gratis/sei/api'
+ # Note that this URL is relative to the Environment of your Harness Account.
+
+integrations:
+ - id: '<INTEGRATION_ID>'
+  application: github
+  url: '<GITHUB_ENTERPRISE_INSTANCE_URL>'
+  authentication: multiple_api_keys
+  keys:
+   - api_key: <GITHUB_PAT>
+  metadata:
+   fetch_prs: true
+   fetch_issues: true
+   fetch_projects: false
+   fetch_commits: true
+   fetch_commit_files: true
+```
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+**GITHUB COMMIT INGESTION UPDATE \(RESOLVED\)**
+
+A GitHub Events API change temporarily impacted ingestion of non-PR commits in Harness AIDI.
+
+The issue has been resolved, and missing commits have been backfilled for all healthy, non-satellite integrations. Some integrations may require token updates before backfill can complete.
+
+Go to [GitHub Commit Ingestion Update](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/github/commit-ingestion.md) for more details.
+
+GitHub Enterprise Server is a self-hosted version of GitHub designed for organizations that need to manage their repositories, code, and collaboration tools on their own infrastructure. To integrate Harness SEI with GitHub Cloud, go to [Connect with GitHub Cloud](../../../../../engineering-insights-classic/use-software-engineering-insights/setup-sei/configure-integrations/github/sei-github-integration.md).

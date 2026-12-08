@@ -1,0 +1,122 @@
+---
+title: "delete-a-delegate"
+path: /harness-ai/use-harness-platform/delegates/delegate/manage-delegates/delete-a-delegate.md
+depth: 5
+in_degree: 3
+out_degree: 3
+images_b64: 1
+---
+#### Identify the delegate typeDirect link to heading(identify-the-delegate-type)
+
+**DELEGATE-LEGACY: END OF SUPPORT \(EOS\)**
+* * *
+
+Upgrade Delegate-Legacy to Delegate image
+
+This is an End of Support \(EOS\) notice for the Delegate-Legacy image type. This image type reached End of Support \(EOS\) as of **January 31, 2024**.
+
+End of Support means the following:
+- Harness Support will no longer accept support requests for the Delegate-Legacy image type in both Harness FirstGen and Harness NextGen \(including Harness Self-Managed Enterprise Edition \(SMP\)\).
+- Security fixes will still be addressed.
+- Product defects will not be addressed.
+
+Follow the below steps to upgrade Delegate-Legacy to Delegate image:
+- Download new yaml from Harness by keeping the same name as the previous delegate
+- Check if the existing delegate has any tags/selector, if yes then add them in DELEGATE\_TAGS
+- Compare the permissions given to the legacy delegate in their yaml and give the same permissions to new delegates
+- Check if custom image is used, if yes then build a new image with immutable delegate as base image and override the account setting to point to that image
+- Ensure that auto upgrade is enabled for Kubernetes delegates
+- Our delegate yaml ships with default HPA of min and max replicas to be 1, adjust the desired number of replicas in HPA
+- Deploy the new yaml and see new replicas coming under the same delegate
+- Scale down the old stateful set and verify that everything is correct
+
+Harness Delegate is installed as a Kubernetes [Deployment](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/deployment-v1/) object. A legacy delegate, on the other hand, is installed as a Kubernetes [StatefulSet](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/stateful-set-v1/) object. This means that the process used to delete a legacy delegate differs from the process used to delete Harness Delegate.
+
+You can verify the delegate you are using by looking at its manifest file or by running `kubectl get all -n harness-delegate-ng`.
+
+To delete a legacy delegate, go to the section.
+
+#### Delete a delegateDirect link to heading(delete-a-delegate)
+
+Use the following process to delete a delegate.
+
+**Step 1: Delete the deployment for the delegate**
+
+To delete a delegate from your Kubernetes cluster, you delete the **Deployment** object that represents its deployment.
+
+`kubectl delete deployment -n harness-delegate-ng <Deployment name>`
+
+Use the following command to retrieve a list of deployments:
+
+`kubectl get deployments`
+
+The deployment name is specified in the `metadata.name` field of the Kubernetes manifest you used to install the delegate.
+
+In this example, the `name` field is specified as `doc-demos`.
+
+Next, delete the Updater **CronJob**:
+
+`kubectl delete cronjob -n harness-delegate-ng <Deployment name>-upgrader-job`
+
+For example, if the **Deployment** name is `quickstart-delegate`:
+
+`kubectl delete cronjob -n harness-delegate-ng quickstart-delegate-upgrader-job`
+
+**Step 2: Delete the delegate in Harness**
+
+Locate the delegate in the Harness account/Project/Org, select more options \(⋮\), and then select **Delete**.
+
+![][img-1]
+
+#### Delete replica podsDirect link to heading(delete-replica-pods)
+
+Deleted replica pods unregister and clear out during shutdown after they complete all running tasks if the graceful shutdown period is sufficient. The grace period is configurable. Go to [Graceful delegate shutdown](../../../../../harness-ai/use-harness-platform/delegates/delegate/delegate-concepts/graceful-delegate-shutdown-process.md) to understand the graceful shutdown process.
+
+If you do not delete the delegate in the UI, Harness automatically removes it after six hours.
+
+#### Delete a legacy delegateDirect link to heading(delete-a-legacy-delegate)
+
+Use the following process to delete a legacy delegate.
+
+**Step 1: Delete the StatefulSet for the delegate**
+
+To delete a legacy delegate from your Kubernetes cluster, you delete the **StatefulSet** object that represents its deployment.
+
+A **StatefulSet** resource is ensures that the desired number of pods are running and available at all times. If you delete a pod that belongs to a **StatefulSet** without deleting the **StatefulSet** itself, the pod is recreated.
+
+For example, you can use the following command to delete the **StatefulSet** that created a delegate pod named `quickstart-vutpmk-0`:
+
+`$ kubectl delete statefulset -n harness-delegate-ng quickstart-vutpmk`
+
+The name of the delegate pod includes the name of the **StatefulSet** followed by the pod identifier `-0`.
+
+#### Next stepsDirect link to heading(next-steps)
+
+After you delete a delegate, review related delegate lifecycle information.
+- [Graceful delegate shutdown](../../../../../harness-ai/use-harness-platform/delegates/delegate/delegate-concepts/graceful-delegate-shutdown-process.md)
+
+| [Previous Auto-upgrades for Docker Delegates](../../../../../harness-ai/use-harness-platform/delegates/delegate/manage-delegates/enable-auto-upgrade-for-running-docker-delegates.md) | [Next Stream pipeline logs](../../../../../harness-ai/use-harness-platform/delegates/delegate/manage-delegates/stream-pipeline-logs-to-observability-backend.md) |
+
+Last updated 1 month ago
+
+Was this helpful?
+```
+...
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ labels:
+  harness.io/name: doc-demos
+ name: doc-demos
+ namespace: harness-delegate-ng
+...
+```
+
+---
+
+For the complete documentation index, see . Markdown versions of documentation pages are available by appending `.md` to page URLs.
+
+This topic describes how to delete a delegate from your Kubernetes cluster and Harness installation.
+
+<!-- BASE64_IMAGES_START -->
+[img-1]: data:image/png;base64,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
