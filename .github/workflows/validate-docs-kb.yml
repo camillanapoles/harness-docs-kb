@@ -1,0 +1,46 @@
+name: Validate Harness Docs KB
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate corpus, index, and graph
+        run: python scripts/validate_docs_kb.py
+
+      - name: Run validator regression tests
+        run: python -m unittest discover -s tests -p 'test_validate_docs_kb.py' -v
+
+      - name: Validate Harness Docs KB skill metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          portable = Path('.agents/skills/harness-docs-kb')
+          claude = Path('.claude/skills/harness-docs-kb')
+          skill = portable / 'SKILL.md'
+          manifest = json.loads((portable / 'plugin.json').read_text(encoding='utf-8'))
+          assert skill.is_file()
+          assert manifest['name'] == 'harness-docs-kb'
+          assert manifest['entrypoint'] == 'SKILL.md'
+          assert {'docs/', 'INDEX.md', 'graph.json'} <= set(manifest['knowledge_sources'])
+          text = skill.read_text(encoding='utf-8')
+          assert all(source in text for source in ('docs/', 'INDEX.md', 'graph.json'))
+          for name in ('SKILL.md', 'plugin.json'):
+              assert (portable / name).read_bytes() == (claude / name).read_bytes(), name
+          print('Skill metadata, source declarations, and runtime copies are valid.')
+          PY
